@@ -1,0 +1,3204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه جامع حوزه علمیه | تابلو اعلانات، معاونت‌ها و مخزن جزوات</title>
+
+  <!-- فونت فارسی وزیرمتن (Vazirmatn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- پشتیبانی از نصب به‌عنوان PWA / APK-friendly -->
+  <meta name="theme-color" content="#175956" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="حوزه علمیه" />
+  <link id="dynamicManifestLink" rel="manifest" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F3',
+              100: '#F3EFE4',
+              200: '#E5DEC9',
+            },
+            tealbrand: {
+              50: '#EEF8F7',
+              100: '#D4ECEA',
+              200: '#A9D9D5',
+              600: '#1D6F6B',
+              700: '#175956',
+              800: '#134745',
+            },
+            sage: {
+              50: '#F1F6F2',
+              100: '#DCE9DF',
+              600: '#2E6B4E',
+              700: '#23533C',
+            },
+            sand: {
+              100: '#F7F3EA',
+              200: '#EAE2D0',
+              700: '#6E5F47',
+            },
+            plum: {
+              50: '#F6F3FA',
+              100: '#E6DDF5',
+              700: '#5B3E8C',
+              800: '#462E6E',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(23, 89, 86, 0.06), 0 2px 6px -1px rgba(23, 89, 86, 0.04)',
+            card: '0 2px 10px rgba(30, 58, 56, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: #FAF8F3;
+      color: #1E292B;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFE4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5D4D2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1D6F6B;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream-50 text-slate-800 selection:bg-tealbrand-100 selection:text-tealbrand-800">
+
+  <!-- نوار بالایی (Header) -->
+  <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- عنوان و نشان حوزه علمیه -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-tealbrand-600 to-sage-700 text-cream-50 flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-3.866 0-7 3.134-7 7v11h14V10c0-3.866-3.134-7-7-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 21v-5a3 3 0 016 0v5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v3m-1.5-1.5h3" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg lg:text-xl font-bold text-tealbrand-800 tracking-tight">
+                سامانه اطلاع‌رسانی، معاونت‌ها و مخزن جزوات حوزه علمیه
+              </h1>
+              <p class="text-xs text-slate-600">
+                تابلو اعلانات رسمی، معاونت آموزش و تهذیب، تقریر دروس، صوت و فایل‌های آموزشی
+              </p>
+            </div>
+          </div>
+
+          <span id="mobileRoleBadge" class="xl:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sage-100 text-sage-700 shrink-0">
+            حالت عمومی
+          </span>
+        </div>
+
+        <!-- کنترل‌های وضعیت اتصال، پروفایل کاربر، نقش مدیریت و پشتیبان -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- نشانگر زنده وضعیت اتصال و همزمانی -->
+          <button
+            id="syncStatusBadge"
+            type="button"
+            onclick="openSyncConfigModal()"
+            title="تنظیمات همزمانی آنلاین و وضعیت اتصال"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-cream-100 text-slate-700 border-cream-200 transition">
+            <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <span id="syncStatusText">حالت محلی</span>
+          </button>
+
+          <!-- دکمه پروفایل / ورود / ثبت‌نام کاربر -->
+          <button
+            id="btnUserAccount"
+            type="button"
+            onclick="openAuthModal('login')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-tealbrand-50 text-tealbrand-800 border border-cream-200 hover:border-tealbrand-200 transition flex items-center gap-1.5 shadow-card">
+            <svg class="w-4 h-4 text-tealbrand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span id="btnUserAccountLabel">ورود / ثبت‌نام طلبه</span>
+          </button>
+
+          <!-- سوییچ حالت مدیر / طلاب و عمومی -->
+          <div class="inline-flex items-center p-1 rounded-xl bg-cream-100 border border-cream-200" role="group" aria-label="تغییر نقش کاربری">
+            <button
+              id="btnRoleAdmin"
+              type="button"
+              onclick="handleAdminRoleClick()"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-700 hover:bg-cream-200/60">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span id="btnRoleAdminLabel">تنظیم رمز مدیر</span>
+            </button>
+            <button
+              id="btnRoleStudent"
+              type="button"
+              onclick="setUserRole('student')"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-sage-700 text-white shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              طلاب / عمومی
+            </button>
+          </div>
+
+          <!-- کنترل‌های امنیتی حالت مدیریت -->
+          <div id="adminSecurityControls" class="hidden items-center gap-1.5">
+            <button
+              type="button"
+              onclick="openChangePasswordModal()"
+              title="تغییر رمز عبور مدیر"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-sand-100 hover:bg-sand-200 text-sand-700 border border-sand-200 transition flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+              <span>تغییر رمز</span>
+            </button>
+            <button
+              type="button"
+              onclick="lockAdminSession(true)"
+              title="قفل حالت مدیریت و خروج از نشست"
+              class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span>قفل مدیریت</span>
+            </button>
+          </div>
+
+          <!-- دکمه‌های برون‌ریزی و درون‌ریزی JSON -->
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="exportBackupJSON()"
+              title="دریافت فایل پشتیبان JSON"
+              class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white hover:bg-tealbrand-50 text-tealbrand-800 border border-cream-200 hover:border-tealbrand-200 transition flex items-center gap-1.5 shadow-card">
+              <svg class="w-4 h-4 text-tealbrand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>برون‌ریزی JSON</span>
+            </button>
+
+            <label
+              title="بازیابی اطلاعات از فایل JSON"
+              class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-medium bg-white hover:bg-sage-50 text-sage-700 border border-cream-200 hover:border-sage-600/30 transition flex items-center gap-1.5 shadow-card">
+              <svg class="w-4 h-4 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>درون‌ریزی JSON</span>
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- تب‌های اصلی ناوبری (اطلاعیه‌ها، فایل‌ها/تقریر/صوت، معاونت‌ها، پنل مدیریت) -->
+      <nav class="mt-3 pt-2 border-t border-cream-200/80 flex items-center gap-2 overflow-x-auto" aria-label="بخش‌های سامانه">
+        <button
+          id="tabNotices"
+          type="button"
+          onclick="switchMainTab('notices')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap bg-tealbrand-700 text-white shadow-sm">
+          <!-- آیکون جذاب تابلو اعلانات -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+          </svg>
+          <span>تابلو اعلانات</span>
+          <span id="badgeNoticesCount" class="px-2 py-0.5 text-xs rounded-full bg-white/20 text-white">0</span>
+        </button>
+
+        <button
+          id="tabFiles"
+          type="button"
+          onclick="switchMainTab('files')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-700 hover:bg-cream-100">
+          <!-- آیکون جذاب مخزن جزوات، تقریر و صوت -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+          <span>جزوات، تقریر و صوت</span>
+          <span id="badgeFilesCount" class="px-2 py-0.5 text-xs rounded-full bg-cream-200 text-slate-700">0</span>
+        </button>
+
+        <button
+          id="tabDepartments"
+          type="button"
+          onclick="switchMainTab('departments')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-700 hover:bg-cream-100">
+          <!-- آیکون جذاب معاونت‌ها -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          <span>معاونت‌ها (آموزش، تهذیب و...)</span>
+          <span id="badgeDepartmentsCount" class="px-2 py-0.5 text-xs rounded-full bg-cream-200 text-slate-700">4</span>
+        </button>
+
+        <button
+          id="tabAdminPanel"
+          type="button"
+          onclick="switchMainTab('adminPanel')"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-700 hover:bg-cream-100">
+          <!-- آیکون جذاب پنل مدیریت و کاربران متصل -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+          </svg>
+          <span>پنل مدیریت و کاربران</span>
+          <span id="badgeLiveUsersCount" class="px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-800 font-bold">۱ آنلاین</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- نوار پیام‌ها -->
+  <div id="toastContainer" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 max-w-md pointer-events-none" aria-live="polite"></div>
+
+  <!-- محتوای اصلی -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- بنر راهنمای نقش فعلی و آمار سریع -->
+    <section id="roleBanner" class="rounded-2xl p-4 bg-gradient-to-l from-tealbrand-50 via-cream-100 to-sage-50 border border-tealbrand-200/70 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shadow-card">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-tealbrand-600/10 text-tealbrand-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-700">
+          <span id="roleBannerTitle" class="font-bold text-tealbrand-800 block sm:inline">حالت نمایش طلاب / عمومی فعال است:</span>
+          <span id="roleBannerDesc">می‌توانید اطلاعیه‌ها، بخش معاونت‌ها، تقریر دروس و فایل‌های صوتی یا جزوات را مشاهده و دانلود کنید.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+        <div class="px-3 py-1.5 rounded-xl bg-white/90 border border-cream-200 text-slate-700">
+          اطلاعیه‌ها: <strong id="statTotalNotices" class="text-tealbrand-700">0</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-white/90 border border-cream-200 text-slate-700">
+          منابع و صوت: <strong id="statTotalFiles" class="text-sage-700">0</strong>
+        </div>
+        <div class="px-3 py-1.5 rounded-xl bg-white/90 border border-cream-200 text-slate-700 flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          متصل: <strong id="statLiveUsers" class="text-emerald-700">۱</strong>
+        </div>
+        <div id="currentUserChip" class="px-3 py-1.5 rounded-xl bg-tealbrand-700 text-white font-semibold">
+          کاربر مهمان
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش ۱: تابلو اعلانات و اطلاعیه‌ها                                      -->
+    <!-- ===================================================================== -->
+    <section id="sectionNotices" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- فرم افزودن / ویرایش اطلاعیه (در حالت مدیر یا معاونت فعال) -->
+        <div id="noticeFormColumn" class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-cream-200 shadow-soft p-4 sm:p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-cream-100">
+              <h2 id="noticeFormTitle" class="text-base sm:text-lg font-bold text-tealbrand-800 flex items-center gap-2">
+                <!-- آیکون قلم و کاغذ اطلاعیه -->
+                <svg class="w-5 h-5 text-tealbrand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span>ثبت اطلاعیه جدید</span>
+              </h2>
+              <button
+                id="btnCancelEditNotice"
+                type="button"
+                onclick="resetNoticeForm()"
+                class="hidden text-xs font-medium px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-cream-200 text-slate-700 transition">
+                انصراف از ویرایش
+              </button>
+            </div>
+
+            <form id="noticeForm" onsubmit="handleSaveNotice(event)" class="space-y-4">
+              <input type="hidden" id="editNoticeId" value="" />
+
+              <div>
+                <label for="noticeTitle" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  عنوان اطلاعیه <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="noticeTitle"
+                  type="text"
+                  required
+                  placeholder="مثلاً: آغاز ثبت‌نام دروس سطح و جلسات مباحثه"
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3.5 py-2.5 text-sm outline-none transition"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="noticeCategory" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                    دسته‌بندی اطلاعیه
+                  </label>
+                  <select
+                    id="noticeCategory"
+                    class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3 py-2.5 text-sm outline-none transition">
+                    <option value="آموزشی">آموزشی</option>
+                    <option value="تهذیبی">تهذیبی</option>
+                    <option value="اداری">اداری</option>
+                    <option value="فرهنگی">فرهنگی</option>
+                    <option value="پژوهشی">پژوهشی</option>
+                    <option value="مناسبتی">مناسبتی</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="noticeDepartment" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                    معاونت صادرکننده
+                  </label>
+                  <select
+                    id="noticeDepartment"
+                    class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3 py-2.5 text-sm outline-none transition">
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="noticeAudience" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  مخاطب / بخش مربوطه
+                </label>
+                <input
+                  id="noticeAudience"
+                  type="text"
+                  placeholder="مثلاً: طلاب پایه اول تا سوم یا اعضای حلقه تهذیب"
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3.5 py-2.5 text-sm outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label for="noticeContent" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  متن کامل اطلاعیه <span class="text-rose-600">*</span>
+                </label>
+                <textarea
+                  id="noticeContent"
+                  rows="4"
+                  required
+                  placeholder="جزئیات اطلاعیه، زمان، مکان یا نکات مهم را بنویسید..."
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3.5 py-2.5 text-sm outline-none transition resize-y"></textarea>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-slate-700">
+                  <input id="noticePinned" type="checkbox" class="w-4 h-4 rounded border-cream-200 text-tealbrand-600 focus:ring-tealbrand-600" />
+                  <span>پین کردن در بالای تابلو اعلانات</span>
+                </label>
+
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span id="noticeSubmitLabel">انتشار اطلاعیه</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- لیست تابلو اعلانات، جستجو و فیلتر -->
+        <div id="noticeListColumn" class="lg:col-span-12 space-y-4">
+          <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <input
+                  id="noticeSearchInput"
+                  type="search"
+                  oninput="renderNotices()"
+                  placeholder="جستجو در عنوان، متن اطلاعیه، معاونت یا مخاطبان..."
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 pr-10 pl-3.5 py-2.5 text-sm outline-none transition"
+                />
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+
+              <select
+                id="noticeDeptFilter"
+                onchange="renderNotices()"
+                class="rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 px-3 py-2.5 text-xs sm:text-sm outline-none transition">
+                <option value="همه معاونت‌ها">همه معاونت‌ها</option>
+              </select>
+
+              <label for="noticePinnedOnly" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-cream-200 bg-cream-50 text-xs font-medium text-slate-700 cursor-pointer whitespace-nowrap">
+                <input id="noticePinnedOnly" type="checkbox" onchange="renderNotices()" class="rounded text-tealbrand-600 focus:ring-tealbrand-600" />
+                <span>فقط پین‌شده‌ها</span>
+              </label>
+            </div>
+
+            <!-- دکمه‌های فیلتر دسته -->
+            <div id="noticeCategoryFilters" class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" data-cat="همه" onclick="selectNoticeCategory('همه')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-tealbrand-700 text-white transition">همه</button>
+              <button type="button" data-cat="آموزشی" onclick="selectNoticeCategory('آموزشی')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">آموزشی</button>
+              <button type="button" data-cat="تهذیبی" onclick="selectNoticeCategory('تهذیبی')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">تهذیبی</button>
+              <button type="button" data-cat="اداری" onclick="selectNoticeCategory('اداری')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">اداری</button>
+              <button type="button" data-cat="فرهنگی" onclick="selectNoticeCategory('فرهنگی')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">فرهنگی</button>
+              <button type="button" data-cat="پژوهشی" onclick="selectNoticeCategory('پژوهشی')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">پژوهشی</button>
+              <button type="button" data-cat="مناسبتی" onclick="selectNoticeCategory('مناسبتی')" class="notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">مناسبتی</button>
+            </div>
+          </div>
+
+          <div id="noticesContainer" class="space-y-4"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش ۲: مخزن فایل‌ها، تقریر دروس و بارگذاری صوت                      -->
+    <!-- ===================================================================== -->
+    <section id="sectionFiles" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- فرم بارگذاری فایل، ثبت تقریر و بارگذاری صوت -->
+        <div id="fileFormColumn" class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-cream-200 shadow-soft p-4 sm:p-6">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-cream-100">
+              <h2 class="text-base sm:text-lg font-bold text-sage-700 flex items-center gap-2">
+                <!-- آیکون جذاب کتاب + میکروفون -->
+                <svg class="w-5 h-5 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>ثبت جزوه، تقریر یا بارگذاری صوت</span>
+              </h2>
+            </div>
+
+            <!-- میانبرهای سریع انتخاب نوع (تقریر / بارگذاری صوت / PDF) -->
+            <div class="grid grid-cols-3 gap-2 mb-4">
+              <button
+                type="button"
+                onclick="presetUploadKind('تقریر')"
+                class="p-2.5 rounded-xl border border-plum-100 bg-plum-50/70 hover:bg-plum-100 text-plum-800 flex flex-col items-center gap-1 transition">
+                <!-- آیکون اختصاصی تقریر (قلم پر و دفترچه) -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+                <span class="text-xs font-bold">ثبت تقریر</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="triggerAudioQuickUpload()"
+                class="p-2.5 rounded-xl border border-sage-600/25 bg-sage-50 hover:bg-sage-100 text-sage-700 flex flex-col items-center gap-1 transition">
+                <!-- آیکون اختصاصی بارگذاری صوت (موج صوتی و میکروفون) -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+                <span class="text-xs font-bold">بارگذاری صوت</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="presetUploadKind('PDF')"
+                class="p-2.5 rounded-xl border border-tealbrand-200 bg-tealbrand-50/70 hover:bg-tealbrand-100 text-tealbrand-800 flex flex-col items-center gap-1 transition">
+                <!-- آیکون اختصاصی جزوه / PDF -->
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                <span class="text-xs font-bold">جزوه / PDF</span>
+              </button>
+            </div>
+
+            <form id="fileUploadForm" onsubmit="handleSaveFile(event)" class="space-y-4">
+              <!-- انتخاب فایل از دستگاه -->
+              <div>
+                <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  انتخاب فایل صوتی، جزوه PDF، تصویر یا متن از دستگاه
+                </label>
+                <div class="rounded-2xl border-2 border-dashed border-sage-600/30 bg-sage-50/50 hover:bg-sage-50 p-4 text-center transition">
+                  <input
+                    id="fileInputDevice"
+                    type="file"
+                    accept=".pdf,.mp3,.wav,.ogg,.m4a,.aac,.jpg,.jpeg,.png,.webp,.txt,.md,.doc,.docx"
+                    onchange="handleDeviceFilePicked(event)"
+                    class="hidden"
+                  />
+                  <label for="fileInputDevice" class="cursor-pointer flex flex-col items-center gap-1.5">
+                    <div class="w-10 h-10 rounded-full bg-sage-600/15 text-sage-700 flex items-center justify-center">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                      </svg>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold text-sage-700">لمس کنید و فایل صوتی یا جزوه را انتخاب کنید</span>
+                    <span id="pickedFileInfo" class="text-xs text-slate-500">فایلی انتخاب نشده است (می‌توانید متن تقریر یا لینک صوت نیز ثبت کنید)</span>
+                  </label>
+                </div>
+                <p class="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+                  فایل‌های صوتی و جزوات تا حدود ۷۵۰ کیلوبایت مستقیم ذخیره و پخش می‌شوند؛ برای فایل‌های صوتی طولانی از <strong>لینک مستقیم صوت</strong> نیز می‌توانید استفاده کنید.
+                </p>
+              </div>
+
+              <div>
+                <label for="fileTitle" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  عنوان درس، تقریر یا فایل صوتی <span class="text-rose-600">*</span>
+                </label>
+                <input
+                  id="fileTitle"
+                  type="text"
+                  required
+                  placeholder="مثلاً: تقریر جلسه دوازدهم مکاسب - بیع فضولی"
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15 px-3.5 py-2.5 text-sm outline-none transition"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="fileLesson" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                    درس / مبحث <span class="text-rose-600">*</span>
+                  </label>
+                  <input
+                    id="fileLesson"
+                    type="text"
+                    required
+                    placeholder="مثلاً: مکاسب، کفایة، اخلاق، تفسیر"
+                    class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15 px-3.5 py-2.5 text-sm outline-none transition"
+                  />
+                </div>
+
+                <div>
+                  <label for="fileTypeSelect" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                    نوع منبع
+                  </label>
+                  <select
+                    id="fileTypeSelect"
+                    class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15 px-3 py-2.5 text-sm outline-none transition">
+                    <option value="تقریر">تقریر درس</option>
+                    <option value="صوت درس">صوت درس</option>
+                    <option value="PDF">PDF</option>
+                    <option value="جزوه">جزوه</option>
+                    <option value="تصویر">تصویر</option>
+                    <option value="سند متنی">سند متنی</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="fileExternalUrl" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  لینک مستقیم صوت / فایل یا نام مدرس و مقرر
+                </label>
+                <input
+                  id="fileExternalUrl"
+                  type="text"
+                  placeholder="نشانی فایل صوتی یا جزوه (اختیاری) یا نام استاد و تقریرکننده"
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15 px-3.5 py-2.5 text-sm outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label for="fileNotes" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                  متن تقریر درس یا توضیحات تکمیلی
+                </label>
+                <textarea
+                  id="fileNotes"
+                  rows="4"
+                  placeholder="متن تقریر جلسه، نکات کلیدی، استدلال‌ها یا توضیحات فایل صوتی را اینجا بنویسید..."
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15 px-3.5 py-2 text-sm outline-none transition resize-y"></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-sage-700 hover:bg-sage-600 active:scale-[0.99] text-white text-sm font-semibold shadow-sm transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>ثبت در مخزن جزوات، تقریر و صوت</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- فهرست فایل‌ها، تقریرها و صوت‌ها -->
+        <div id="fileListColumn" class="lg:col-span-12 space-y-4">
+          <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <input
+                  id="fileSearchInput"
+                  type="search"
+                  oninput="renderFiles()"
+                  placeholder="جستجو در عنوان، متن تقریر، درس، صوت یا توضیحات..."
+                  class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 focus:ring-2 focus:ring-sage-600/15 pr-10 pl-3.5 py-2.5 text-sm outline-none transition"
+                />
+                <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+
+              <select
+                id="fileLessonFilter"
+                onchange="renderFiles()"
+                class="rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-sage-600 px-3 py-2.5 text-xs sm:text-sm outline-none transition">
+                <option value="همه دروس">همه دروس</option>
+              </select>
+            </div>
+
+            <!-- فیلتر نوع منبع با آیکون‌های جذاب تقریر و صوت -->
+            <div id="fileTypeFilters" class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" data-ftype="همه" onclick="selectFileType('همه')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sage-700 text-white transition">همه منابع</button>
+              <button type="button" data-ftype="تقریر" onclick="selectFileType('تقریر')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                <span>تقریر</span>
+              </button>
+              <button type="button" data-ftype="صوت درس" onclick="selectFileType('صوت درس')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+                <span>صوت درس</span>
+              </button>
+              <button type="button" data-ftype="PDF" onclick="selectFileType('PDF')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">PDF</button>
+              <button type="button" data-ftype="جزوه" onclick="selectFileType('جزوه')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">جزوه</button>
+              <button type="button" data-ftype="تصویر" onclick="selectFileType('تصویر')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">تصویر</button>
+              <button type="button" data-ftype="سند متنی" onclick="selectFileType('سند متنی')" class="file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">سند متنی</button>
+            </div>
+          </div>
+
+          <div id="filesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش ۳: پنل معاونت‌ها (آموزش، تهذیب و سایر معاونین)                   -->
+    <!-- ===================================================================== -->
+    <section id="sectionDepartments" class="hidden space-y-6">
+      <!-- کارت‌های انتخاب معاونت -->
+      <div id="departmentCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- فرم انتشار اطلاعیه اختصاصی معاونت انتخاب‌شده -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-cream-200 shadow-soft p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-cream-100">
+            <div>
+              <h2 id="deptPanelTitle" class="text-base sm:text-lg font-bold text-tealbrand-800">پنل معاونت آموزش</h2>
+              <p id="deptPanelDesc" class="text-xs text-slate-500 mt-0.5">ثبت اطلاعیه ویژه همین معاونت و نمایش در تابلو اعلانات</p>
+            </div>
+          </div>
+
+          <form id="deptNoticeForm" onsubmit="handleSaveDepartmentNotice(event)" class="space-y-3.5">
+            <div>
+              <label for="deptNoticeTitle" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                عنوان اطلاعیه معاونت <span class="text-rose-600">*</span>
+              </label>
+              <input
+                id="deptNoticeTitle"
+                type="text"
+                required
+                placeholder="مثلاً: برنامه امتحانات پایان نیم‌سال یا جلسه تهذیب هفتگی"
+                class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 text-sm outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="deptNoticeAudience" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                مخاطب ویژه
+              </label>
+              <input
+                id="deptNoticeAudience"
+                type="text"
+                placeholder="مثلاً: طلاب پایه چهارم یا مسئولین حلقه‌ها"
+                class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 text-sm outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="deptNoticeContent" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                متن اطلاعیه معاونت <span class="text-rose-600">*</span>
+              </label>
+              <textarea
+                id="deptNoticeContent"
+                rows="4"
+                required
+                placeholder="متن اطلاعیه، دستورالعمل یا زمان‌بندی برنامه را وارد کنید..."
+                class="w-full rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 text-sm outline-none transition resize-y"></textarea>
+            </div>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm text-slate-700">
+              <input id="deptNoticePinned" type="checkbox" class="w-4 h-4 rounded border-cream-200 text-tealbrand-600" />
+              <span>پین کردن در بالای تابلو اعلانات</span>
+            </label>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-sm font-semibold shadow-sm transition">
+              انتشار اطلاعیه این معاونت
+            </button>
+          </form>
+
+          <!-- افزودن معاونت جدید (در حالت مدیر باز یا با وارد کردن رمز مدیر) -->
+          <div class="pt-4 border-t border-cream-100 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-700">افزودن معاونت جدید (مثلاً معاونت پژوهش یا فرهنگی)</h3>
+            <form onsubmit="handleAddDepartment(event)" class="flex gap-2">
+              <input
+                id="newDeptNameInput"
+                type="text"
+                required
+                placeholder="نام معاونت، مثلاً: معاونت پژوهش"
+                class="flex-1 rounded-xl border border-cream-200 bg-cream-50/60 focus:bg-white focus:border-tealbrand-600 px-3 py-2 text-xs outline-none transition"
+              />
+              <button
+                type="submit"
+                class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-600 text-white text-xs font-semibold transition whitespace-nowrap">
+                افزودن
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- لیست اطلاعیه‌های معاونت انتخاب‌شده -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 id="deptFeedHeader" class="text-sm sm:text-base font-bold text-slate-800">اطلاعیه‌های معاونت آموزش</h3>
+              <p class="text-xs text-slate-500">تمام اطلاعیه‌های ثبت‌شده توسط این معاونت در تابلو اصلی نیز قابل مشاهده هستند</p>
+            </div>
+            <button
+              type="button"
+              onclick="switchMainTab('notices')"
+              class="px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700 transition">
+              مشاهده در تابلو اعلانات
+            </button>
+          </div>
+
+          <div id="departmentNoticesContainer" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- بخش ۴: پنل مدیریت جامع، افراد متصل زنده و مدیریت کاربران           -->
+    <!-- ===================================================================== -->
+    <section id="sectionAdminPanel" class="hidden space-y-6">
+      <!-- کارت‌های آمار زنده پنل مدیریت -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">افراد متصل و فعال (زنده)</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+          </div>
+          <p id="adminLiveUsersCount" class="text-2xl font-extrabold text-emerald-700 mt-2">۱ نفر</p>
+          <p class="text-[11px] text-slate-500 mt-1">به‌روزرسانی خودکار با نبض نشست‌ها</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4">
+          <span class="text-xs font-semibold text-slate-500">حساب‌های ثبت‌شده (طلاب و اساتید)</span>
+          <p id="adminRegisteredUsersCount" class="text-2xl font-extrabold text-tealbrand-800 mt-2">۰ حساب</p>
+          <p class="text-[11px] text-slate-500 mt-1">پروفایل‌های ثبت‌نام‌شده در سامانه</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4">
+          <span class="text-xs font-semibold text-slate-500">مجموع اطلاعیه‌ها و معاونت‌ها</span>
+          <p id="adminNoticesDeptSummary" class="text-2xl font-extrabold text-plum-800 mt-2">۰ / ۴</p>
+          <p class="text-[11px] text-slate-500 mt-1">اطلاعیه منتشرشده / معاونت فعال</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-cream-200 shadow-card p-4">
+          <span class="text-xs font-semibold text-slate-500">وضعیت امنیت مدیر</span>
+          <p id="adminSecurityStatusText" class="text-lg font-extrabold text-rose-700 mt-2">قفل‌شده</p>
+          <button
+            type="button"
+            onclick="handleAdminRoleClick()"
+            class="mt-1 text-xs font-semibold text-tealbrand-700 hover:underline">
+            باز کردن / تنظیم رمز مدیر
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- جدول افراد متصل و فعال لحظه‌ای -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-cream-200 shadow-soft p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-cream-100">
+            <div>
+              <h2 class="text-base font-bold text-tealbrand-800 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                فهرست افراد متصل و فعال به سامانه
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">نمایش نشست‌های فعال مرورگر/اپ و کاربران واردشده</p>
+            </div>
+            <button
+              type="button"
+              onclick="clearStaleSessions()"
+              class="px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-xs font-semibold text-slate-700 transition">
+              پاکسازی نشست‌های قدیمی
+            </button>
+          </div>
+
+          <div id="liveSessionsList" class="space-y-2.5 max-h-[380px] overflow-y-auto"></div>
+        </div>
+
+        <!-- مدیریت پروفایل‌ها و حساب‌های کاربری ثبت‌نام‌شده -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-cream-200 shadow-soft p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-cream-100">
+            <div>
+              <h2 class="text-base font-bold text-sage-700">پروفایل‌ها و حساب‌های کاربری ثبت‌نام‌شده</h2>
+              <p class="text-xs text-slate-500 mt-0.5">ثبت‌نام سریع طلبه/استاد یا مدیریت حساب‌های موجود</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                onclick="openAuthModal('login')"
+                class="px-3 py-1.5 rounded-xl bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 text-xs font-semibold transition">
+                ورود
+              </button>
+              <button
+                type="button"
+                onclick="openAuthModal('register')"
+                class="px-3 py-1.5 rounded-xl bg-sage-700 hover:bg-sage-600 text-white text-xs font-semibold transition">
+                ثبت‌نام جدید
+              </button>
+            </div>
+          </div>
+
+          <div id="registeredUsersList" class="space-y-2.5 max-h-[380px] overflow-y-auto"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- فوتر -->
+  <footer class="bg-cream-100 border-t border-cream-200 py-4 px-4 text-center text-xs text-slate-600">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>سامانه داخلی اطلاع‌رسانی، معاونت‌ها و منابع آموزشی حوزه علمیه</span>
+      <span>رمزنگاری PBKDF2 + AES-GCM • ذخیره محلی + همزمانی ابری + پشتیبان JSON</span>
+    </div>
+  </footer>
+
+  <!-- مودال ورود و ثبت‌نام پروفایل کاربر -->
+  <div id="userAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="userAuthModalTitle">
+    <div class="bg-white rounded-2xl border border-cream-200 shadow-2xl max-w-md w-full overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-cream-200 bg-cream-50">
+        <div>
+          <h3 id="userAuthModalTitle" class="text-base font-bold text-tealbrand-800">ورود یا ثبت‌نام پروفایل کاربری</h3>
+          <p id="userAuthModalSubtitle" class="text-xs text-slate-500 mt-0.5">ایجاد یا ورود به حساب طلبه، استاد یا معاونت</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeAuthModal()"
+          aria-label="بستن پنجره حساب کاربری"
+          class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- تب‌های ورود / ثبت‌نام / پروفایل فعلی -->
+      <div class="px-4 sm:px-6 pt-3 flex items-center gap-2 border-b border-cream-100 pb-3">
+        <button id="authTabLogin" type="button" onclick="switchAuthModalMode('login')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-tealbrand-700 text-white transition">ورود به حساب</button>
+        <button id="authTabRegister" type="button" onclick="switchAuthModalMode('register')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 text-slate-700 transition">ثبت‌نام پروفایل</button>
+        <button id="authTabProfile" type="button" onclick="switchAuthModalMode('profile')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 text-slate-700 transition">پروفایل من</button>
+      </div>
+
+      <!-- فرم ورود -->
+      <form id="userLoginForm" onsubmit="handleUserLogin(event)" class="p-4 sm:p-6 space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label for="loginStudentCode" class="block font-semibold text-slate-700 mb-1">کد طلبه / نام کاربری یا ایمیل</label>
+          <input id="loginStudentCode" type="text" required placeholder="مثلاً: 1404101 یا نام کاربری" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 outline-none transition" />
+        </div>
+        <div>
+          <label for="loginUserPassword" class="block font-semibold text-slate-700 mb-1">رمز عبور حساب</label>
+          <input id="loginUserPassword" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 outline-none transition" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 font-medium transition">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white font-semibold transition">ورود به سامانه</button>
+        </div>
+      </form>
+
+      <!-- فرم ثبت‌نام پروفایل -->
+      <form id="userRegisterForm" onsubmit="handleUserRegister(event)" class="hidden p-4 sm:p-6 space-y-3.5 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="regFullName" class="block font-semibold text-slate-700 mb-1">نام و نام خانوادگی <span class="text-rose-600">*</span></label>
+            <input id="regFullName" type="text" required placeholder="مثلاً: سید محمد حسینی" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-sage-600 px-3 py-2 outline-none transition" />
+          </div>
+          <div>
+            <label for="regStudentCode" class="block font-semibold text-slate-700 mb-1">کد طلبه / شناسه کاربری <span class="text-rose-600">*</span></label>
+            <input id="regStudentCode" type="text" required placeholder="مثلاً: 1404205" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-sage-600 px-3 py-2 outline-none transition" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="regLevel" class="block font-semibold text-slate-700 mb-1">پایه / سطح تحصیلی</label>
+            <input id="regLevel" type="text" placeholder="مثلاً: پایه سوم سطح" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-sage-600 px-3 py-2 outline-none transition" />
+          </div>
+          <div>
+            <label for="regRoleType" class="block font-semibold text-slate-700 mb-1">سمت / نقش در حوزه</label>
+            <select id="regRoleType" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-sage-600 px-3 py-2 outline-none transition">
+              <option value="طلبه">طلبه</option>
+              <option value="استاد">استاد</option>
+              <option value="مسئول معاونت">مسئول معاونت</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="regPassword" class="block font-semibold text-slate-700 mb-1">رمز عبور (حداقل ۶ کاراکتر) <span class="text-rose-600">*</span></label>
+          <input id="regPassword" type="password" required autocomplete="new-password" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-sage-600 px-3 py-2 outline-none transition" />
+        </div>
+
+        <div>
+          <label for="regBio" class="block font-semibold text-slate-700 mb-1">مباحث مورد علاقه یا یادداشت پروفایل</label>
+          <textarea id="regBio" rows="2" placeholder="مثلاً: علاقه‌مند به فقه، اصول و تقریر دروس..." class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-sage-600 px-3 py-2 outline-none transition resize-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 font-medium transition">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-sage-700 hover:bg-sage-600 text-white font-semibold transition">ثبت‌نام و ساخت پروفایل</button>
+        </div>
+      </form>
+
+      <!-- نمای پروفایل کاربر فعلی -->
+      <div id="userProfileView" class="hidden p-4 sm:p-6 space-y-4 text-xs sm:text-sm">
+        <div id="userProfileCardContent" class="p-4 rounded-2xl bg-cream-50 border border-cream-200 space-y-2"></div>
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="logoutCurrentUser()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold transition">
+            خروج از حساب کاربری
+          </button>
+          <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white font-semibold transition">
+            بستن
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال پیش‌نمایش فایل، تقریر و پخش صوت -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="bg-white rounded-2xl border border-cream-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-cream-200 bg-cream-50">
+        <div>
+          <h3 id="previewModalTitle" class="text-sm sm:text-base font-bold text-tealbrand-800">پیش‌نمایش فایل</h3>
+          <p id="previewModalMeta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closePreviewModal()" aria-label="بستن پنجره پیش‌نمایش" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div id="previewModalBody" class="p-4 sm:p-6 overflow-y-auto flex-1 bg-cream-50/40"></div>
+
+      <div class="px-4 sm:px-6 py-3 border-t border-cream-200 bg-white flex items-center justify-between gap-2">
+        <span id="previewModalHint" class="text-xs text-slate-500"></span>
+        <div class="flex items-center gap-2">
+          <button id="previewDownloadBtn" type="button" class="px-4 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <span>دانلود فایل</span>
+          </button>
+          <button type="button" onclick="closePreviewModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-xs sm:text-sm font-medium transition">بستن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تایید حذف -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl border border-cream-200 shadow-2xl max-w-sm w-full p-5 space-y-4 animate-fade-up">
+      <div class="flex items-center gap-3 text-rose-700">
+        <div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+        </div>
+        <h3 id="confirmModalTitle" class="text-base font-bold text-slate-800">تایید حذف مورد</h3>
+      </div>
+      <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 text-xs sm:text-sm font-medium transition">انصراف</button>
+        <button id="confirmModalActionBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition">بله، حذف شود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تنظیمات همزمانی آنلاین -->
+  <div id="syncConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="syncConfigModalTitle">
+    <div class="bg-white rounded-2xl border border-cream-200 shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-cream-200 bg-cream-50">
+        <div>
+          <h3 id="syncConfigModalTitle" class="text-base font-bold text-tealbrand-800">تنظیمات همزمانی آنلاین میان دستگاه‌ها</h3>
+          <p class="text-xs text-slate-500 mt-0.5">اتصال مدیر، معاونت‌ها و طلاب به یک فضای مشترک برای دریافت زنده اطلاعیه‌ها و فایل‌ها</p>
+        </div>
+        <button type="button" onclick="closeSyncConfigModal()" aria-label="بستن تنظیمات آنلاین" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="syncConfigForm" onsubmit="handleSaveSyncConfig(event)" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="syncModeSelect" class="block font-semibold text-slate-700 mb-1">حالت همزمانی</label>
+            <select id="syncModeSelect" onchange="toggleFirebaseConfigFields()" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3 py-2.5 outline-none transition">
+              <option value="local">حالت محلی / آفلاین (فقط همین دستگاه + JSON)</option>
+              <option value="firebase">پایگاه‌داده آنلاین Firebase (Realtime / Firestore)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="syncRoomCode" class="block font-semibold text-slate-700 mb-1">شناسه حوزه / اتاق مشترک</label>
+            <input id="syncRoomCode" type="text" placeholder="مثلاً: howzeh-markazi-1404" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 outline-none transition" />
+          </div>
+        </div>
+
+        <div id="firebaseFieldsBox" class="hidden space-y-3 p-4 rounded-2xl bg-cream-50 border border-cream-200">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-tealbrand-800">تنظیمات Firebase</span>
+            <select id="firebaseDbType" class="rounded-lg border border-cream-200 bg-white px-2.5 py-1 text-xs outline-none">
+              <option value="rtdb">Realtime Database</option>
+              <option value="firestore">Cloud Firestore</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="firebaseConfigJson" class="block font-semibold text-slate-700 mb-1">پیکربندی JSON پروژه Firebase</label>
+            <textarea id="firebaseConfigJson" rows="4" dir="ltr" placeholder='{"apiKey":"...","databaseURL":"https://...","projectId":"..."}' class="w-full rounded-xl border border-cream-200 bg-white focus:border-tealbrand-600 p-3 text-xs font-mono outline-none transition"></textarea>
+          </div>
+          <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-relaxed">
+            <strong>نکته امنیتی:</strong> تنظیمات حساس Firebase در این دستگاه با رمز عبور مدیر و الگوریتم AES-GCM رمزنگاری می‌شوند و فقط موارد عمومی/مجاز سامانه همگام می‌گردند. برای امنیت کامل در انتشار عمومی، حتماً قوانین امنیتی سمت سرور (Firebase Security Rules یا احراز هویت سرور) نیز فعال باشد.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="triggerManualSyncNow()" class="px-3.5 py-2 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 font-semibold transition">همگام‌سازی فوری</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeSyncConfigModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 font-medium transition">انصراف</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white font-semibold transition">ذخیره تنظیمات</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال احراز هویت / راه‌اندازی رمز عبور مدیر -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="adminAuthModalTitle">
+    <div class="bg-white rounded-2xl border border-cream-200 shadow-2xl max-w-md w-full overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-cream-200 bg-cream-50">
+        <div>
+          <h3 id="adminAuthModalTitle" class="text-base font-bold text-tealbrand-800">ورود به حالت مدیریت</h3>
+          <p id="adminAuthModalSubtitle" class="text-xs text-slate-500 mt-0.5">احراز هویت امن با PBKDF2-HMAC-SHA256 در دستگاه</p>
+        </div>
+        <button type="button" onclick="closeAdminAuthModal()" aria-label="بستن پنجره ورود مدیر" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="adminAuthForm" onsubmit="handleAdminAuthSubmit(event)" class="p-4 sm:p-6 space-y-4 text-xs sm:text-sm">
+        <div id="adminLockoutBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold leading-relaxed"></div>
+
+        <div>
+          <label id="adminPasswordLabel" for="adminPasswordInput" class="block font-semibold text-slate-700 mb-1">رمز عبور مدیر</label>
+          <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="رمز عبور خود را وارد کنید..." class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3.5 py-2.5 outline-none transition" />
+          <p id="adminPasswordHint" class="mt-1 text-[11px] text-slate-500 leading-relaxed"></p>
+        </div>
+
+        <div id="adminConfirmPasswordBox" class="hidden">
+          <label for="adminConfirmPasswordInput" class="block font-semibold text-slate-700 mb-1">تکرار رمز عبور مدیر</label>
+          <input id="adminConfirmPasswordInput" type="password" autocomplete="new-password" placeholder="رمز عبور را مجدداً وارد کنید..." class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 focus:ring-2 focus:ring-tealbrand-600/15 px-3.5 py-2.5 outline-none transition" />
+        </div>
+
+        <p class="text-[11px] text-slate-600 bg-cream-50 border border-cream-200 rounded-xl p-2.5 leading-relaxed">
+          حفاظت سمت کاربر از دسترسی روزمره در مرورگر یا APK محافظت می‌کند و نشست مدیریت پس از ۱۵ دقیقه عدم فعالیت به‌طور خودکار قفل می‌شود. برای امنیت سطح سرور در انتشار عمومی، قواعد امنیتی سمت پایگاه‌داده (مانند Firebase Security Rules) نیز توصیه می‌شود.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAdminAuthModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 font-medium transition">انصراف</button>
+          <button id="adminAuthSubmitBtn" type="submit" class="px-5 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white font-semibold transition">تایید و ورود</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- مودال تغییر رمز عبور مدیر -->
+  <div id="changePasswordModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="changePasswordModalTitle">
+    <div class="bg-white rounded-2xl border border-cream-200 shadow-2xl max-w-md w-full overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-cream-200 bg-cream-50">
+        <div>
+          <h3 id="changePasswordModalTitle" class="text-base font-bold text-tealbrand-800">تغییر رمز عبور مدیر</h3>
+          <p class="text-xs text-slate-500 mt-0.5">ابتدا رمز فعلی بررسی و سپس تنظیمات رمزنگاری‌شده با رمز جدید بروزرسانی می‌شود</p>
+        </div>
+        <button type="button" onclick="closeChangePasswordModal()" aria-label="بستن پنجره تغییر رمز" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <form id="changePasswordForm" onsubmit="handleChangePasswordSubmit(event)" class="p-4 sm:p-6 space-y-3.5 text-xs sm:text-sm">
+        <div>
+          <label for="currentAdminPasswordInput" class="block font-semibold text-slate-700 mb-1">رمز عبور فعلی</label>
+          <input id="currentAdminPasswordInput" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 outline-none transition" />
+        </div>
+        <div>
+          <label for="newAdminPasswordInput" class="block font-semibold text-slate-700 mb-1">رمز عبور جدید (حداقل ۸ کاراکتر)</label>
+          <input id="newAdminPasswordInput" type="password" required autocomplete="new-password" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 outline-none transition" />
+        </div>
+        <div>
+          <label for="confirmNewAdminPasswordInput" class="block font-semibold text-slate-700 mb-1">تکرار رمز عبور جدید</label>
+          <input id="confirmNewAdminPasswordInput" type="password" required autocomplete="new-password" class="w-full rounded-xl border border-cream-200 bg-cream-50/70 focus:bg-white focus:border-tealbrand-600 px-3.5 py-2.5 outline-none transition" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeChangePasswordModal()" class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-700 font-medium transition">انصراف</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-tealbrand-700 hover:bg-tealbrand-800 text-white font-semibold transition">بروزرسانی رمز عبور</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      NOTICES: 'howzeh_portal_notices_v2',
+      FILES: 'howzeh_portal_files_v2',
+      DEPARTMENTS: 'howzeh_portal_departments_v2',
+      USERS: 'howzeh_portal_users_v2',
+      ACTIVE_USER: 'howzeh_portal_active_user_v2',
+      LIVE_SESSIONS: 'howzeh_portal_live_sessions_v2',
+      ROLE: 'howzeh_portal_role_v2',
+      SYNC_CONFIG: 'howzeh_portal_sync_config_v2',
+      ADMIN_AUTH: 'howzeh_portal_admin_auth_v2',
+      ADMIN_BRUTEFORCE: 'howzeh_portal_admin_lockout_v2',
+      ENCRYPTED_SECRETS: 'howzeh_portal_encrypted_secrets_v2'
+    };
+
+    const PBKDF2_ITERATIONS = 250000;
+    const ADMIN_IDLE_TIMEOUT_MS = 15 * 60 * 1000;
+    const SESSION_TTL_MS = 90 * 1000; // نشست فعال تا ۹۰ ثانیه بدون نبض
+
+    const DEFAULT_SYNC_CONFIG = {
+      mode: 'local',
+      roomCode: 'howzeh-main',
+      dbType: 'rtdb',
+      firebaseConfig: null
+    };
+
+    const DEFAULT_DEPARTMENTS = [
+      { id: 'dept-edu', name: 'معاونت آموزش', desc: 'برنامه‌های درسی، مباحثات، امتحانات و امور طلاب سطوح' },
+      { id: 'dept-tahzib', name: 'معاونت تهذیب', desc: 'جلسات اخلاق، سیر و سلوک، حلقه‌های تهذیبی و برنامه‌های معنوی' },
+      { id: 'dept-research', name: 'معاونت پژوهش', desc: 'تقریرنویسی، همایش‌های علمی، مقالات و کارگروه‌های پژوهشی' },
+      { id: 'dept-cultural', name: 'معاونت فرهنگی و اجتماعی', desc: 'مناسبت‌ها، تبلیغ، اردوهای فرهنگی و خدمات رفاهی طلاب' }
+    ];
+
+    const DEFAULT_NOTICES = [
+      {
+        id: 'n-101',
+        title: 'برگزاری منظم حلقه‌های مباحثه صبحگاهی و عصرگاهی',
+        category: 'آموزشی',
+        department: 'معاونت آموزش',
+        audience: 'تمامی پایه‌های سطح ۱ و سطح ۲',
+        content: 'به اطلاع طلاب محترم می‌رساند جلسات مباحثه طبق برنامه هفتگی جدید در صحن و حجرات آموزشی برگزار می‌شود. حضور منظم در مباحثه و ثبت گزارش هفتگی نزد مدیر پایه الزامی است.',
+        pinned: true,
+        createdAt: '۱۴۰۴/۰۹/۱۸ - ۰۸:۳۰'
+      },
+      {
+        id: 'n-102',
+        title: 'جلسه تهذیبی و شرح دعای مکارم‌الاخلاق ویژه طلاب',
+        category: 'تهذیبی',
+        department: 'معاونت تهذیب',
+        audience: 'عموم طلاب و اعضا',
+        content: 'برنامه تهذیبی و خودسازی این هفته با محوریت مراقبه و آداب طلبگی روز پنجشنبه پس از نماز صبح در شبستان حوزه برگزار می‌گردد.',
+        pinned: false,
+        createdAt: '۱۴۰۴/۰۹/۱۷ - ۱۰:۱۵'
+      },
+      {
+        id: 'n-103',
+        title: 'فراخوان ارسال تقریر دروس خارج و سطح عالی',
+        category: 'پژوهشی',
+        department: 'معاونت پژوهش',
+        audience: 'طلاب مقرر و پژوهشگران',
+        content: 'طلاب محترمی که تقریر منظم دروس را تهیه می‌کنند می‌توانند فایل متنی یا صوتی درس را در بخش «جزوات، تقریر و صوت» بارگذاری نمایند.',
+        pinned: false,
+        createdAt: '۱۴۰۴/۰۹/۱۵ - ۱۸:۰۰'
+      }
+    ];
+
+    const DEFAULT_FILES = [
+      {
+        id: 'f-201',
+        title: 'تقریر جلسه اول مکاسب - شرایط متعاقدین و بیع',
+        lesson: 'مکاسب',
+        fileType: 'تقریر',
+        fileName: 'تقریر-مکاسب-جلسه-۱.txt',
+        fileSizeLabel: 'تقریر متنی',
+        mimeType: 'text/plain',
+        dataUrl: '',
+        textContent: 'تقریر درس مکاسب (مبحث بیع):\n\n۱. اصل در معاملات صحت و نفوذ است مگر جایی که دلیل بر فساد یا بطلان اقامه شود.\n۲. شرط بلوغ، عقل، اختیار و عدم حجر در متعاقدین با ادله فقهی و روایی مورد بررسی قرار گرفت.\n۳. تفاوت رأی شیخ اعظم انصاری با برخی از متأخرین در مباحثه جمع‌بندی شد.',
+        externalUrl: 'استاد درس: حجت‌الاسلام فاضلی',
+        notes: 'تهیه‌شده در حلقه مباحثه صبحگاهی',
+        uploadedAt: '۱۴۰۴/۰۹/۱۸'
+      },
+      {
+        id: 'f-202',
+        title: 'فایل صوتی تمرینی - تلاوت و بیان نکات صرف و نحو',
+        lesson: 'ادبیات عرب',
+        fileType: 'صوت درس',
+        fileName: 'صوت-ادبیات.wav',
+        fileSizeLabel: 'صوت نمونه',
+        mimeType: 'audio/wav',
+        dataUrl: createShortToneWavDataUrl(),
+        textContent: '',
+        externalUrl: '',
+        notes: 'فایل صوتی نمونه برای تست پخش‌کننده صوت در مخزن',
+        uploadedAt: '۱۴۰۴/۰۹/۱۶'
+      }
+    ];
+
+    function createShortToneWavDataUrl() {
+      try {
+        const sampleRate = 8000;
+        const durationSec = 0.6;
+        const numSamples = Math.floor(sampleRate * durationSec);
+        const buffer = new ArrayBuffer(44 + numSamples * 2);
+        const view = new DataView(buffer);
+        const writeString = (offset, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+        };
+        writeString(0, 'RIFF');
+        view.setUint32(4, 36 + numSamples * 2, true);
+        writeString(8, 'WAVE');
+        writeString(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeString(36, 'data');
+        view.setUint32(40, numSamples * 2, true);
+        for (let i = 0; i < numSamples; i++) {
+          const env = Math.sin(Math.PI * (i / numSamples));
+          const val = Math.sin(2 * Math.PI * 528 * (i / sampleRate)) * env * 0.25;
+          view.setInt16(44 + i * 2, val * 32767, true);
+        }
+        return 'data:audio/wav;base64,' + bytesToBase64(new Uint8Array(buffer));
+      } catch (e) {
+        return '';
+      }
+    }
+
+    let state = {
+      clientSessionId: '',
+      role: 'student',
+      activeTab: 'notices',
+      activeDepartmentId: 'dept-edu',
+      noticeCategory: 'همه',
+      noticeDeptFilter: 'همه معاونت‌ها',
+      fileType: 'همه',
+      departments: [],
+      notices: [],
+      files: [],
+      users: [],
+      currentUser: null,
+      liveSessions: [],
+      pickedDeviceFile: null,
+      pendingConfirmCallback: null,
+      syncConfig: { ...DEFAULT_SYNC_CONFIG },
+      isOnline: navigator.onLine !== false,
+      isSyncing: false,
+      lastSyncedAt: '',
+      syncPollTimer: null,
+      heartbeatTimer: null,
+      adminAuthRecord: null,
+      adminUnlocked: false,
+      unlockedAdminPassword: '',
+      adminAuthMode: 'login',
+      bruteForce: { failedAttempts: 0, lockoutUntil: 0 },
+      idleTimer: null,
+      lockoutCountdownInterval: null
+    };
+
+    /* ===================================================================== */
+    /* توابع کمکی عمومی و رمزنگاری Web Crypto API                           */
+    /* ===================================================================== */
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return '۰ بایت';
+      if (bytes < 1024) return `${bytes} بایت`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} کیلوبایت`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} مگابایت`;
+    }
+
+    function getPersianDateTime() {
+      try {
+        const now = new Date();
+        const datePart = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(now);
+        const timePart = new Intl.DateTimeFormat('fa-IR', {
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(now);
+        return `${datePart} - ${timePart}`;
+      } catch (e) {
+        return new Date().toLocaleString('fa-IR');
+      }
+    }
+
+    function getPersianDateOnly() {
+      try {
+        return new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        return new Date().toLocaleDateString('fa-IR');
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const styleMap = {
+        success: 'bg-sage-700 text-white border-sage-600',
+        error: 'bg-rose-700 text-white border-rose-600',
+        info: 'bg-tealbrand-800 text-white border-tealbrand-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-lg text-xs sm:text-sm font-medium animate-fade-up ${styleMap[type] || styleMap.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      const arr = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+      for (let i = 0; i < arr.length; i++) binary += String.fromCharCode(arr[i]);
+      return btoa(binary);
+    }
+
+    function base64ToBytes(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    function constantTimeEqual(a, b) {
+      if (!a || !b || a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+      return diff === 0;
+    }
+
+    async function derivePbkdf2Bits(password, saltBytes, iterations = PBKDF2_ITERATIONS, lengthBits = 256) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(password),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveBits', 'deriveKey']
+      );
+      return crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+        keyMaterial,
+        lengthBits
+      );
+    }
+
+    async function deriveAesGcmKey(password, saltBytes, iterations = PBKDF2_ITERATIONS) {
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        'raw',
+        enc.encode(password),
+        { name: 'PBKDF2' },
+        false,
+        ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function createPasswordRecord(password, iterations = PBKDF2_ITERATIONS) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const derivedBits = await derivePbkdf2Bits(password, salt, iterations, 256);
+      return {
+        saltB64: bytesToBase64(salt),
+        hashB64: bytesToBase64(new Uint8Array(derivedBits)),
+        iterations
+      };
+    }
+
+    async function verifyPasswordRecord(password, record) {
+      if (!record || !record.saltB64 || !record.hashB64) return false;
+      const salt = base64ToBytes(record.saltB64);
+      const expected = base64ToBytes(record.hashB64);
+      const bits = await derivePbkdf2Bits(password, salt, record.iterations || PBKDF2_ITERATIONS, expected.length * 8);
+      return constantTimeEqual(new Uint8Array(bits), expected);
+    }
+
+    async function encryptSensitiveObject(plainObj, password) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const aesKey = await deriveAesGcmKey(password, salt, PBKDF2_ITERATIONS);
+      const cipherBuf = await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        aesKey,
+        new TextEncoder().encode(JSON.stringify(plainObj))
+      );
+      return {
+        v: 1,
+        saltB64: bytesToBase64(salt),
+        ivB64: bytesToBase64(iv),
+        ciphertextB64: bytesToBase64(new Uint8Array(cipherBuf))
+      };
+    }
+
+    async function decryptSensitiveObject(envelope, password) {
+      if (!envelope || !envelope.saltB64 || !envelope.ivB64 || !envelope.ciphertextB64) return null;
+      const salt = base64ToBytes(envelope.saltB64);
+      const iv = base64ToBytes(envelope.ivB64);
+      const aesKey = await deriveAesGcmKey(password, salt, PBKDF2_ITERATIONS);
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        aesKey,
+        base64ToBytes(envelope.ciphertextB64)
+      );
+      return JSON.parse(new TextDecoder().decode(plainBuf));
+    }
+
+    function setupDynamicManifest() {
+      try {
+        const link = document.getElementById('dynamicManifestLink');
+        if (!link) return;
+        const manifest = {
+          name: 'سامانه حوزه علمیه',
+          short_name: 'حوزه علمیه',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#FAF8F3',
+          theme_color: '#175956',
+          dir: 'rtl',
+          lang: 'fa'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        link.href = URL.createObjectURL(blob);
+      } catch (e) {
+        console.debug('Manifest setup skipped:', e);
+      }
+    }
+
+    /* ===================================================================== */
+    /* امنیت مدیر، محدودیت تلاش ناموفق و نشست خودکار                         */
+    /* ===================================================================== */
+
+    function loadBruteForceState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ADMIN_BRUTEFORCE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.bruteForce = {
+            failedAttempts: Number(parsed.failedAttempts) || 0,
+            lockoutUntil: Number(parsed.lockoutUntil) || 0
+          };
+        }
+      } catch (e) {
+        state.bruteForce = { failedAttempts: 0, lockoutUntil: 0 };
+      }
+    }
+
+    function saveBruteForceState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_BRUTEFORCE, JSON.stringify(state.bruteForce));
+      } catch (e) {}
+    }
+
+    function getRemainingLockoutSeconds() {
+      const now = Date.now();
+      return state.bruteForce.lockoutUntil > now ? Math.ceil((state.bruteForce.lockoutUntil - now) / 1000) : 0;
+    }
+
+    function recordFailedAdminAttempt() {
+      state.bruteForce.failedAttempts += 1;
+      if (state.bruteForce.failedAttempts >= 3) {
+        const exp = Math.min(state.bruteForce.failedAttempts - 3, 4);
+        const sec = Math.min(15 * Math.pow(2, exp), 300);
+        state.bruteForce.lockoutUntil = Date.now() + sec * 1000;
+      }
+      saveBruteForceState();
+    }
+
+    function resetBruteForceState() {
+      state.bruteForce = { failedAttempts: 0, lockoutUntil: 0 };
+      saveBruteForceState();
+    }
+
+    function resetAdminIdleTimer() {
+      if (state.idleTimer) {
+        clearTimeout(state.idleTimer);
+        state.idleTimer = null;
+      }
+      if (state.adminUnlocked && state.role === 'admin') {
+        state.idleTimer = setTimeout(() => {
+          lockAdminSession(false, 'نشست مدیریت به دلیل عدم فعالیت به‌طور خودکار قفل شد.');
+        }, ADMIN_IDLE_TIMEOUT_MS);
+      }
+    }
+
+    function lockAdminSession(showNotice = true, customMessage = '') {
+      state.adminUnlocked = false;
+      state.unlockedAdminPassword = '';
+      if (state.idleTimer) {
+        clearTimeout(state.idleTimer);
+        state.idleTimer = null;
+      }
+      if (state.syncConfig.mode === 'firebase') {
+        state.syncConfig.firebaseConfig = null;
+      }
+      setUserRole('student', false);
+      updateAdminPanelUI();
+      if (showNotice) {
+        showToast(customMessage || 'حالت مدیریت قفل شد و اطلاعات نشست از حافظه پاک شدند.', 'info');
+      }
+    }
+
+    function handleAdminRoleClick() {
+      if (state.adminUnlocked && state.role === 'admin') {
+        setUserRole('admin');
+        return;
+      }
+      openAdminAuthModal();
+    }
+
+    function openAdminAuthModal() {
+      const hasPass = Boolean(state.adminAuthRecord && state.adminAuthRecord.hashB64);
+      state.adminAuthMode = hasPass ? 'login' : 'setup';
+
+      const titleEl = document.getElementById('adminAuthModalTitle');
+      const subEl = document.getElementById('adminAuthModalSubtitle');
+      const labelEl = document.getElementById('adminPasswordLabel');
+      const hintEl = document.getElementById('adminPasswordHint');
+      const confirmBox = document.getElementById('adminConfirmPasswordBox');
+      const confirmInput = document.getElementById('adminConfirmPasswordInput');
+      const submitBtn = document.getElementById('adminAuthSubmitBtn');
+      const passInput = document.getElementById('adminPasswordInput');
+
+      passInput.value = '';
+      confirmInput.value = '';
+
+      if (state.adminAuthMode === 'setup') {
+        titleEl.textContent = 'راه‌اندازی رمز عبور حالت مدیریت';
+        subEl.textContent = 'برای نخستین بار، یک رمز عبور قوی برای مدیر سامانه تعیین کنید';
+        labelEl.textContent = 'رمز عبور جدید مدیر (حداقل ۸ کاراکتر)';
+        hintEl.textContent = 'رمز شما به صورت رمزنگاری‌شده (PBKDF2-SHA256 با ۲۵۰,۰۰۰ تکرار و نمک تصادفی) بررسی می‌شود و رمز خام ذخیره نمی‌گردد.';
+        confirmBox.classList.remove('hidden');
+        confirmInput.required = true;
+        submitBtn.textContent = 'ثبت رمز و ورود به مدیریت';
+      } else {
+        titleEl.textContent = 'ورود به حالت مدیریت';
+        subEl.textContent = 'برای دسترسی به مدیریت اطلاعیه‌ها، معاونت‌ها و پنل مدیریت رمز را وارد کنید';
+        labelEl.textContent = 'رمز عبور مدیر';
+        hintEl.textContent = 'در صورت ورود مکرر رمز اشتباه، محدودیت زمانی موقت اعمال می‌شود.';
+        confirmBox.classList.add('hidden');
+        confirmInput.required = false;
+        submitBtn.textContent = 'ورود به حالت مدیریت';
+      }
+
+      updateLockoutBannerUI();
+      if (state.lockoutCountdownInterval) clearInterval(state.lockoutCountdownInterval);
+      state.lockoutCountdownInterval = setInterval(() => {
+        if (getRemainingLockoutSeconds() === 0) {
+          clearInterval(state.lockoutCountdownInterval);
+          state.lockoutCountdownInterval = null;
+        }
+        updateLockoutBannerUI();
+      }, 1000);
+
+      const modal = document.getElementById('adminAuthModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => passInput.focus(), 50);
+    }
+
+    function updateLockoutBannerUI() {
+      const banner = document.getElementById('adminLockoutBanner');
+      const submitBtn = document.getElementById('adminAuthSubmitBtn');
+      const passInput = document.getElementById('adminPasswordInput');
+      if (!banner || !submitBtn || !passInput) return;
+
+      const rem = getRemainingLockoutSeconds();
+      if (rem > 0) {
+        banner.classList.remove('hidden');
+        banner.textContent = `به دلیل تلاش‌های ناموفق متعدد، ورود موقتاً مسدود است. لطفاً ${rem} ثانیه دیگر دوباره تلاش کنید.`;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        passInput.disabled = true;
+      } else {
+        banner.classList.add('hidden');
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        passInput.disabled = false;
+      }
+    }
+
+    function closeAdminAuthModal() {
+      if (state.lockoutCountdownInterval) {
+        clearInterval(state.lockoutCountdownInterval);
+        state.lockoutCountdownInterval = null;
+      }
+      const modal = document.getElementById('adminAuthModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function validatePasswordStrength(password) {
+      if (typeof password !== 'string' || password.length < 8) {
+        return 'رمز عبور باید حداقل ۸ کاراکتر باشد.';
+      }
+      if (!/[A-Za-z\u0600-\u06FF]/.test(password) || !/\d/.test(password)) {
+        return 'برای امنیت بیشتر، رمز عبور باید شامل حداقل یک حرف و یک عدد باشد.';
+      }
+      return null;
+    }
+
+    async function handleAdminAuthSubmit(event) {
+      event.preventDefault();
+      if (getRemainingLockoutSeconds() > 0) {
+        updateLockoutBannerUI();
+        return;
+      }
+
+      const password = document.getElementById('adminPasswordInput').value;
+      const confirmPassword = document.getElementById('adminConfirmPasswordInput').value;
+
+      try {
+        if (state.adminAuthMode === 'setup') {
+          const errMsg = validatePasswordStrength(password);
+          if (errMsg) return showToast(errMsg, 'error');
+          if (password !== confirmPassword) return showToast('رمز عبور و تکرار آن یکسان نیستند.', 'error');
+
+          const record = await createPasswordRecord(password, PBKDF2_ITERATIONS);
+          state.adminAuthRecord = record;
+          localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, JSON.stringify(record));
+          resetBruteForceState();
+          state.adminUnlocked = true;
+          state.unlockedAdminPassword = password;
+          closeAdminAuthModal();
+          setUserRole('admin');
+          showToast('رمز عبور مدیر ثبت و حالت مدیریت فعال شد.', 'success');
+          return;
+        }
+
+        const ok = await verifyPasswordRecord(password, state.adminAuthRecord);
+        if (!ok) {
+          recordFailedAdminAttempt();
+          updateLockoutBannerUI();
+          const rem = getRemainingLockoutSeconds();
+          showToast(rem > 0 ? `رمز عبور اشتباه است. ورود به مدت ${rem} ثانیه محدود شد.` : 'رمز عبور مدیر اشتباه است.', 'error');
+          return;
+        }
+
+        resetBruteForceState();
+        state.adminUnlocked = true;
+        state.unlockedAdminPassword = password;
+        await tryDecryptStoredSecrets(password);
+        closeAdminAuthModal();
+        setUserRole('admin');
+        showToast('احراز هویت مدیر انجام شد.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('خطا در احراز هویت مدیر.', 'error');
+      }
+    }
+
+    function openChangePasswordModal() {
+      if (!state.adminUnlocked || state.role !== 'admin') return showToast('ابتدا وارد حالت مدیریت شوید.', 'error');
+      document.getElementById('changePasswordForm').reset();
+      const modal = document.getElementById('changePasswordModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeChangePasswordModal() {
+      const modal = document.getElementById('changePasswordModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleChangePasswordSubmit(event) {
+      event.preventDefault();
+      if (!state.adminUnlocked || state.role !== 'admin') return;
+
+      const cur = document.getElementById('currentAdminPasswordInput').value;
+      const next = document.getElementById('newAdminPasswordInput').value;
+      const conf = document.getElementById('confirmNewAdminPasswordInput').value;
+
+      const validCur = await verifyPasswordRecord(cur, state.adminAuthRecord);
+      if (!validCur) return showToast('رمز عبور فعلی صحیح نیست.', 'error');
+      const errMsg = validatePasswordStrength(next);
+      if (errMsg) return showToast(errMsg, 'error');
+      if (next !== conf) return showToast('رمز عبور جدید و تکرار آن یکسان نیستند.', 'error');
+
+      const newRecord = await createPasswordRecord(next, PBKDF2_ITERATIONS);
+      state.adminAuthRecord = newRecord;
+      state.unlockedAdminPassword = next;
+      localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, JSON.stringify(newRecord));
+      if (state.syncConfig.firebaseConfig) {
+        await saveEncryptedSecrets(state.syncConfig.firebaseConfig, next);
+      }
+      closeChangePasswordModal();
+      resetAdminIdleTimer();
+      showToast('رمز عبور مدیر با موفقیت بروزرسانی شد.', 'success');
+    }
+
+    async function saveEncryptedSecrets(firebaseConfigObj, password) {
+      if (!password || !firebaseConfigObj) return;
+      const env = await encryptSensitiveObject(firebaseConfigObj, password);
+      localStorage.setItem(STORAGE_KEYS.ENCRYPTED_SECRETS, JSON.stringify(env));
+    }
+
+    async function tryDecryptStoredSecrets(password) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ENCRYPTED_SECRETS);
+        if (!raw || !password) return;
+        const decrypted = await decryptSensitiveObject(JSON.parse(raw), password);
+        if (decrypted && typeof decrypted === 'object') {
+          state.syncConfig.firebaseConfig = decrypted;
+        }
+      } catch (e) {
+        console.debug('Decrypt skipped:', e);
+      }
+    }
+
+    /* ===================================================================== */
+    /* پروفایل کاربران، ورود و ثبت‌نام و پایش افراد متصل زنده              */
+    /* ===================================================================== */
+
+    function updateUserHeaderChip() {
+      const label = document.getElementById('btnUserAccountLabel');
+      const chip = document.getElementById('currentUserChip');
+      if (state.currentUser) {
+        label.textContent = state.currentUser.fullName;
+        chip.textContent = `${state.currentUser.fullName} (${state.currentUser.roleType})`;
+      } else {
+        label.textContent = 'ورود / ثبت‌نام طلبه';
+        chip.textContent = 'کاربر مهمان';
+      }
+    }
+
+    function openAuthModal(mode = 'login') {
+      switchAuthModalMode(mode);
+      const modal = document.getElementById('userAuthModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('userAuthModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthModalMode(mode) {
+      const loginForm = document.getElementById('userLoginForm');
+      const regForm = document.getElementById('userRegisterForm');
+      const profView = document.getElementById('userProfileView');
+
+      const tabL = document.getElementById('authTabLogin');
+      const tabR = document.getElementById('authTabRegister');
+      const tabP = document.getElementById('authTabProfile');
+
+      loginForm.classList.toggle('hidden', mode !== 'login');
+      regForm.classList.toggle('hidden', mode !== 'register');
+      profView.classList.toggle('hidden', mode !== 'profile');
+
+      tabL.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${mode === 'login' ? 'bg-tealbrand-700 text-white' : 'bg-cream-100 text-slate-700'}`;
+      tabR.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${mode === 'register' ? 'bg-sage-700 text-white' : 'bg-cream-100 text-slate-700'}`;
+      tabP.className = `px-3 py-1.5 rounded-xl text-xs font-semibold transition ${mode === 'profile' ? 'bg-plum-800 text-white' : 'bg-cream-100 text-slate-700'}`;
+
+      if (mode === 'profile') {
+        const card = document.getElementById('userProfileCardContent');
+        if (!state.currentUser) {
+          card.innerHTML = `<p class="text-slate-600">در حال حاضر وارد حساب کاربری نشده‌اید. می‌توانید ثبت‌نام کنید یا وارد شوید.</p>`;
+        } else {
+          card.innerHTML = `
+            <p><strong class="text-tealbrand-800">نام:</strong> ${escapeHTML(state.currentUser.fullName)}</p>
+            <p><strong class="text-tealbrand-800">کد طلبه / شناسه:</strong> ${escapeHTML(state.currentUser.studentCode)}</p>
+            <p><strong class="text-tealbrand-800">پایه / سطح:</strong> ${escapeHTML(state.currentUser.level || 'ثبت نشده')}</p>
+            <p><strong class="text-tealbrand-800">سمت:</strong> ${escapeHTML(state.currentUser.roleType || 'طلبه')}</p>
+            <p><strong class="text-tealbrand-800">یادداشت:</strong> ${escapeHTML(state.currentUser.bio || '—')}</p>
+          `;
+        }
+      }
+    }
+
+    async function handleUserRegister(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('regFullName').value.trim();
+      const studentCode = document.getElementById('regStudentCode').value.trim();
+      const level = document.getElementById('regLevel').value.trim();
+      const roleType = document.getElementById('regRoleType').value;
+      const password = document.getElementById('regPassword').value;
+      const bio = document.getElementById('regBio').value.trim();
+
+      if (password.length < 6) {
+        return showToast('رمز عبور حساب باید حداقل ۶ کاراکتر باشد.', 'error');
+      }
+
+      if (state.users.some(u => u.studentCode.toLowerCase() === studentCode.toLowerCase())) {
+        return showToast('این کد طلبه / شناسه کاربری قبلاً ثبت شده است.', 'error');
+      }
+
+      const authRecord = await createPasswordRecord(password, 120000);
+      const newUser = {
+        id: `u-${Date.now()}`,
+        fullName,
+        studentCode,
+        level,
+        roleType,
+        bio,
+        authRecord,
+        createdAt: getPersianDateOnly()
+      };
+
+      state.users.unshift(newUser);
+      state.currentUser = newUser;
+      saveToStorage(false);
+      updateUserHeaderChip();
+      recordSessionHeartbeat();
+      renderAdminPanel();
+      document.getElementById('userRegisterForm').reset();
+      closeAuthModal();
+      showToast(`پروفایل «${fullName}» ایجاد و وارد شدید.`, 'success');
+    }
+
+    async function handleUserLogin(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById('loginStudentCode').value.trim().toLowerCase();
+      const password = document.getElementById('loginUserPassword').value;
+
+      const found = state.users.find(
+        u => u.studentCode.toLowerCase() === codeInput || u.fullName.toLowerCase() === codeInput
+      );
+      if (!found) {
+        return showToast('حساب کاربری با این شناسه یافت نشد.', 'error');
+      }
+
+      const ok = await verifyPasswordRecord(password, found.authRecord);
+      if (!ok) {
+        return showToast('رمز عبور حساب کاربری اشتباه است.', 'error');
+      }
+
+      state.currentUser = found;
+      saveToStorage(false);
+      updateUserHeaderChip();
+      recordSessionHeartbeat();
+      renderAdminPanel();
+      document.getElementById('userLoginForm').reset();
+      closeAuthModal();
+      showToast(`خوش آمدید، ${found.fullName}!`, 'success');
+    }
+
+    function logoutCurrentUser() {
+      state.currentUser = null;
+      saveToStorage(false);
+      updateUserHeaderChip();
+      recordSessionHeartbeat();
+      renderAdminPanel();
+      closeAuthModal();
+      showToast('از حساب کاربری خارج شدید.', 'info');
+    }
+
+    function recordSessionHeartbeat() {
+      try {
+        if (!state.clientSessionId) {
+          state.clientSessionId = `sess-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        }
+        const now = Date.now();
+        let sessions = [];
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.LIVE_SESSIONS);
+          sessions = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(sessions)) sessions = [];
+        } catch (e) {
+          sessions = [];
+        }
+
+        // حذف نشست‌های منقضی‌شده
+        sessions = sessions.filter(s => now - (Number(s.lastSeen) || 0) <= SESSION_TTL_MS);
+
+        const displayName = state.currentUser
+          ? `${state.currentUser.fullName} (${state.currentUser.roleType})`
+          : (state.role === 'admin' ? 'مدیر سامانه' : 'طلبه / کاربر مهمان');
+
+        const entry = {
+          sessionId: state.clientSessionId,
+          displayName,
+          role: state.role,
+          activeTab: state.activeTab,
+          lastSeen: now,
+          lastSeenLabel: getPersianDateTime().split(' - ')[1] || 'اکنون'
+        };
+
+        const idx = sessions.findIndex(s => s.sessionId === state.clientSessionId);
+        if (idx !== -1) sessions[idx] = entry;
+        else sessions.unshift(entry);
+
+        localStorage.setItem(STORAGE_KEYS.LIVE_SESSIONS, JSON.stringify(sessions));
+        state.liveSessions = sessions;
+        updateLiveUsersBadges();
+      } catch (e) {
+        console.debug('Heartbeat error:', e);
+      }
+    }
+
+    function clearStaleSessions() {
+      const now = Date.now();
+      state.liveSessions = state.liveSessions.filter(
+        s => s.sessionId === state.clientSessionId || now - (Number(s.lastSeen) || 0) <= 30000
+      );
+      try {
+        localStorage.setItem(STORAGE_KEYS.LIVE_SESSIONS, JSON.stringify(state.liveSessions));
+      } catch (e) {}
+      updateLiveUsersBadges();
+      renderAdminPanel();
+      showToast('نشست‌های غیرفعال پاکسازی شدند.', 'info');
+    }
+
+    function updateLiveUsersBadges() {
+      const count = Math.max(1, state.liveSessions.length);
+      const badgeNav = document.getElementById('badgeLiveUsersCount');
+      const statLive = document.getElementById('statLiveUsers');
+      const adminLive = document.getElementById('adminLiveUsersCount');
+      if (badgeNav) badgeNav.textContent = `${count} آنلاین`;
+      if (statLive) statLive.textContent = String(count);
+      if (adminLive) adminLive.textContent = `${count} نفر`;
+    }
+
+    /* ===================================================================== */
+    /* ناوبری تب‌ها، معاونت‌ها و پنل مدیریت                                  */
+    /* ===================================================================== */
+
+    function switchMainTab(tabName) {
+      state.activeTab = tabName;
+      recordSessionHeartbeat();
+
+      const tabs = {
+        notices: document.getElementById('tabNotices'),
+        files: document.getElementById('tabFiles'),
+        departments: document.getElementById('tabDepartments'),
+        adminPanel: document.getElementById('tabAdminPanel')
+      };
+
+      const sections = {
+        notices: document.getElementById('sectionNotices'),
+        files: document.getElementById('sectionFiles'),
+        departments: document.getElementById('sectionDepartments'),
+        adminPanel: document.getElementById('sectionAdminPanel')
+      };
+
+      const activeClasses = {
+        notices: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap bg-tealbrand-700 text-white shadow-sm',
+        files: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap bg-sage-700 text-white shadow-sm',
+        departments: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap bg-plum-800 text-white shadow-sm',
+        adminPanel: 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 whitespace-nowrap bg-slate-800 text-white shadow-sm'
+      };
+
+      Object.keys(tabs).forEach(k => {
+        const isAct = k === tabName;
+        tabs[k].className = isAct
+          ? activeClasses[k]
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap text-slate-700 hover:bg-cream-100';
+        sections[k].classList.toggle('hidden', !isAct);
+      });
+
+      if (tabName === 'departments') renderDepartmentsPanel();
+      if (tabName === 'adminPanel') renderAdminPanel();
+    }
+
+    function setUserRole(role, showNotice = true) {
+      if (role === 'admin' && !state.adminUnlocked) {
+        openAdminAuthModal();
+        return;
+      }
+
+      state.role = role === 'admin' && state.adminUnlocked ? 'admin' : 'student';
+      if (state.role === 'student') {
+        state.adminUnlocked = false;
+        state.unlockedAdminPassword = '';
+      }
+
+      saveToStorage(false);
+      resetAdminIdleTimer();
+      recordSessionHeartbeat();
+
+      const btnAdmin = document.getElementById('btnRoleAdmin');
+      const btnAdminLabel = document.getElementById('btnRoleAdminLabel');
+      const btnStudent = document.getElementById('btnRoleStudent');
+      const secControls = document.getElementById('adminSecurityControls');
+      const mobileBadge = document.getElementById('mobileRoleBadge');
+      const bannerTitle = document.getElementById('roleBannerTitle');
+      const bannerDesc = document.getElementById('roleBannerDesc');
+
+      const noticeFormCol = document.getElementById('noticeFormColumn');
+      const noticeListCol = document.getElementById('noticeListColumn');
+      const fileFormCol = document.getElementById('fileFormColumn');
+      const fileListCol = document.getElementById('fileListColumn');
+
+      if (state.role === 'admin') {
+        btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-tealbrand-600 text-white shadow-sm';
+        btnAdminLabel.textContent = 'مدیر (باز)';
+        btnStudent.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-700 hover:bg-cream-200/60';
+        secControls.classList.remove('hidden');
+        secControls.classList.add('flex');
+
+        mobileBadge.textContent = 'حالت مدیر';
+        mobileBadge.className = 'xl:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-tealbrand-100 text-tealbrand-800';
+
+        bannerTitle.textContent = 'حالت مدیر / مسئول فعال است:';
+        bannerDesc.textContent = 'امکان ثبت و ویرایش اطلاعیه‌ها، مدیریت معاونت‌ها، تقریر و صوت و پایش افراد متصل برای شما فعال است.';
+
+        noticeFormCol.classList.remove('hidden');
+        noticeListCol.className = 'lg:col-span-7 space-y-4';
+        fileFormCol.classList.remove('hidden');
+        fileListCol.className = 'lg:col-span-7 space-y-4';
+      } else {
+        btnStudent.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-sage-700 text-white shadow-sm';
+        btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-slate-700 hover:bg-cream-200/60';
+        btnAdminLabel.textContent = state.adminAuthRecord ? 'ورود مدیر' : 'تنظیم رمز مدیر';
+        secControls.classList.add('hidden');
+        secControls.classList.remove('flex');
+
+        mobileBadge.textContent = 'حالت طلاب';
+        mobileBadge.className = 'xl:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sage-100 text-sage-700';
+
+        bannerTitle.textContent = 'حالت نمایش طلاب / عمومی فعال است:';
+        bannerDesc.textContent = 'می‌توانید اطلاعیه‌ها، بخش معاونت‌ها، تقریر دروس و فایل‌های صوتی یا جزوات را مشاهده و دانلود کنید.';
+
+        resetNoticeForm();
+        noticeFormCol.classList.add('hidden');
+        noticeListCol.className = 'lg:col-span-12 space-y-4';
+        fileFormCol.classList.add('hidden');
+        fileListCol.className = 'lg:col-span-12 space-y-4';
+      }
+
+      renderNotices();
+      renderFiles();
+      renderDepartmentsPanel();
+      renderAdminPanel();
+      if (showNotice) {
+        showToast(state.role === 'admin' ? 'وارد حالت مدیر شدید.' : 'وارد حالت طلاب / عمومی شدید.', 'info');
+      }
+    }
+
+    /* ===================================================================== */
+    /* مدیریت معاونت‌ها (آموزش، تهذیب و سایر معاونین)                       */
+    /* ===================================================================== */
+
+    function populateDepartmentSelects() {
+      const formSelect = document.getElementById('noticeDepartment');
+      const filterSelect = document.getElementById('noticeDeptFilter');
+      if (formSelect) {
+        formSelect.innerHTML = state.departments
+          .map(d => `<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)}</option>`)
+          .join('');
+      }
+      if (filterSelect) {
+        const cur = filterSelect.value;
+        filterSelect.innerHTML = `<option value="همه معاونت‌ها">همه معاونت‌ها</option>` + state.departments
+          .map(d => `<option value="${escapeHTML(d.name)}">${escapeHTML(d.name)}</option>`)
+          .join('');
+        if ([...filterSelect.options].some(o => o.value === cur)) filterSelect.value = cur;
+      }
+      const deptBadge = document.getElementById('badgeDepartmentsCount');
+      if (deptBadge) deptBadge.textContent = state.departments.length;
+    }
+
+    function selectDepartment(deptId) {
+      state.activeDepartmentId = deptId;
+      renderDepartmentsPanel();
+    }
+
+    function handleAddDepartment(event) {
+      event.preventDefault();
+      if (state.role !== 'admin') {
+        return showToast('برای افزودن معاونت جدید، ابتدا وارد حالت مدیر شوید.', 'error');
+      }
+      const input = document.getElementById('newDeptNameInput');
+      const name = input.value.trim();
+      if (!name) return;
+      if (state.departments.some(d => d.name === name)) {
+        return showToast('این معاونت از قبل وجود دارد.', 'error');
+      }
+      const newDept = {
+        id: `dept-${Date.now()}`,
+        name,
+        desc: 'بخش معاونتی اختصاصی برای انتشار اطلاعیه‌ها و برنامه‌های مربوطه'
+      };
+      state.departments.push(newDept);
+      state.activeDepartmentId = newDept.id;
+      input.value = '';
+      saveToStorage();
+      populateDepartmentSelects();
+      renderDepartmentsPanel();
+      renderAdminPanel();
+      showToast(`معاونت «${name}» اضافه شد.`, 'success');
+    }
+
+    function handleSaveDepartmentNotice(event) {
+      event.preventDefault();
+      if (state.role !== 'admin') {
+        return showToast('برای انتشار اطلاعیه معاونت، ابتدا وارد حالت مدیر شوید.', 'error');
+      }
+      const dept = state.departments.find(d => d.id === state.activeDepartmentId) || state.departments[0];
+      if (!dept) return;
+
+      const title = document.getElementById('deptNoticeTitle').value.trim();
+      const audience = document.getElementById('deptNoticeAudience').value.trim() || 'عموم طلاب';
+      const content = document.getElementById('deptNoticeContent').value.trim();
+      const pinned = document.getElementById('deptNoticePinned').checked;
+
+      if (!title || !content) return;
+
+      const category = dept.name.includes('تهذیب') ? 'تهذیبی' : (dept.name.includes('پژوهش') ? 'پژوهشی' : 'آموزشی');
+      state.notices.unshift({
+        id: `n-${Date.now()}`,
+        title,
+        category,
+        department: dept.name,
+        audience,
+        content,
+        pinned,
+        createdAt: getPersianDateTime()
+      });
+
+      document.getElementById('deptNoticeForm').reset();
+      saveToStorage();
+      updateCounters();
+      renderNotices();
+      renderDepartmentsPanel();
+      renderAdminPanel();
+      showToast(`اطلاعیه در «${dept.name}» منتشر شد.`, 'success');
+    }
+
+    function renderDepartmentsPanel() {
+      const grid = document.getElementById('departmentCardsGrid');
+      const feed = document.getElementById('departmentNoticesContainer');
+      if (!grid || !feed) return;
+
+      const activeDept = state.departments.find(d => d.id === state.activeDepartmentId) || state.departments[0];
+      if (!activeDept) return;
+
+      grid.innerHTML = state.departments.map(d => {
+        const isSel = d.id === activeDept.id;
+        const count = state.notices.filter(n => n.department === d.name).length;
+        return `
+          <button
+            type="button"
+            onclick="selectDepartment('${d.id}')"
+            class="text-right p-4 rounded-2xl border transition flex flex-col justify-between gap-2 ${
+              isSel
+                ? 'bg-plum-800 text-white border-plum-800 shadow-soft'
+                : 'bg-white text-slate-800 border-cream-200 hover:border-plum-100 shadow-card'
+            }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">${escapeHTML(d.name)}</span>
+              <span class="px-2 py-0.5 rounded-full text-xs font-bold ${isSel ? 'bg-white/20 text-white' : 'bg-plum-50 text-plum-800'}">${count} اطلاعیه</span>
+            </div>
+            <p class="text-xs leading-relaxed ${isSel ? 'text-white/85' : 'text-slate-500'}">${escapeHTML(d.desc)}</p>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('deptPanelTitle').textContent = `پنل ${activeDept.name}`;
+      document.getElementById('deptFeedHeader').textContent = `اطلاعیه‌های ${activeDept.name}`;
+
+      const deptNotices = state.notices.filter(n => n.department === activeDept.name);
+      if (deptNotices.length === 0) {
+        feed.innerHTML = `
+          <div class="bg-white rounded-2xl border border-cream-200 p-8 text-center text-xs sm:text-sm text-slate-500 shadow-card">
+            هنوز اطلاعیه‌ای برای «${escapeHTML(activeDept.name)}» ثبت نشده است.
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = deptNotices.map(n => `
+        <article class="bg-white rounded-2xl border border-cream-200 shadow-card p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold bg-plum-50 text-plum-800 border border-plum-100">${escapeHTML(n.department)}</span>
+            <span>${escapeHTML(n.createdAt || '')}</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-bold text-slate-800">${escapeHTML(n.title)}</h4>
+          <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHTML(n.content)}</p>
+          <p class="text-xs text-slate-500">مخاطب: <strong>${escapeHTML(n.audience || 'عموم طلاب')}</strong></p>
+        </article>
+      `).join('');
+    }
+
+    /* ===================================================================== */
+    /* رندر پنل مدیریت جامع                                                  */
+    /* ===================================================================== */
+
+    function renderAdminPanel() {
+      const regCountEl = document.getElementById('adminRegisteredUsersCount');
+      const sumEl = document.getElementById('adminNoticesDeptSummary');
+      const secStatusEl = document.getElementById('adminSecurityStatusText');
+      const sessionsEl = document.getElementById('liveSessionsList');
+      const usersEl = document.getElementById('registeredUsersList');
+
+      if (regCountEl) regCountEl.textContent = `${state.users.length} حساب`;
+      if (sumEl) sumEl.textContent = `${state.notices.length} / ${state.departments.length}`;
+      if (secStatusEl) {
+        if (state.adminUnlocked && state.role === 'admin') {
+          secStatusEl.textContent = 'فعال و رمزنگاری‌شده';
+          secStatusEl.className = 'text-lg font-extrabold text-emerald-700 mt-2';
+        } else {
+          secStatusEl.textContent = state.adminAuthRecord ? 'قفل‌شده (محافظت‌شده)' : 'نیاز به تنظیم رمز';
+          secStatusEl.className = 'text-lg font-extrabold text-rose-700 mt-2';
+        }
+      }
+
+      if (sessionsEl) {
+        const list = state.liveSessions.length > 0 ? state.liveSessions : [{
+          sessionId: state.clientSessionId || 'local',
+          displayName: state.currentUser ? `${state.currentUser.fullName} (${state.currentUser.roleType})` : 'طلبه / کاربر مهمان',
+          role: state.role,
+          activeTab: state.activeTab,
+          lastSeenLabel: 'اکنون'
+        }];
+        sessionsEl.innerHTML = list.map(s => `
+          <div class="p-3 rounded-xl border border-cream-200 bg-cream-50/60 flex items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+              <div>
+                <p class="font-bold text-slate-800">${escapeHTML(s.displayName)}</p>
+                <p class="text-[11px] text-slate-500">بخش فعال: ${escapeHTML(s.activeTab)} • آخرین نبض: ${escapeHTML(s.lastSeenLabel || 'اکنون')}</p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">متصل</span>
+          </div>
+        `).join('');
+      }
+
+      if (usersEl) {
+        if (state.users.length === 0) {
+          usersEl.innerHTML = `
+            <div class="p-6 rounded-xl border border-dashed border-cream-200 text-center text-xs text-slate-500">
+              هنوز پروفایلی ثبت نشده است. از دکمه «ثبت‌نام جدید» استفاده کنید.
+            </div>
+          `;
+        } else {
+          usersEl.innerHTML = state.users.map(u => `
+            <div class="p-3 rounded-xl border border-cream-200 bg-cream-50/60 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <p class="font-bold text-slate-800">${escapeHTML(u.fullName)} <span class="text-tealbrand-700 font-medium">(${escapeHTML(u.studentCode)})</span></p>
+                <p class="text-[11px] text-slate-500">${escapeHTML(u.roleType || 'طلبه')} • ${escapeHTML(u.level || 'بدون پایه')} • عضویت: ${escapeHTML(u.createdAt || '')}</p>
+              </div>
+              ${state.role === 'admin'
+                ? `<button type="button" onclick="deleteUserAccount('${u.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition">حذف</button>`
+                : `<span class="px-2 py-0.5 rounded-lg bg-cream-100 text-slate-600">${escapeHTML(u.roleType || 'طلبه')}</span>`}
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function deleteUserAccount(userId) {
+      if (state.role !== 'admin') return;
+      const target = state.users.find(u => u.id === userId);
+      if (!target) return;
+      openConfirmModal(
+        'حذف حساب کاربری',
+        `آیا پروفایل «${target.fullName}» حذف شود؟`,
+        () => {
+          state.users = state.users.filter(u => u.id !== userId);
+          if (state.currentUser && state.currentUser.id === userId) {
+            state.currentUser = null;
+            updateUserHeaderChip();
+          }
+          saveToStorage(false);
+          renderAdminPanel();
+          showToast('پروفایل حذف شد.', 'success');
+        }
+      );
+    }
+
+    /* ===================================================================== */
+    /* مدیریت اطلاعیه‌ها                                                     */
+    /* ===================================================================== */
+
+    function selectNoticeCategory(cat) {
+      state.noticeCategory = cat;
+      document.querySelectorAll('.notice-cat-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? 'notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-tealbrand-700 text-white transition shadow-xs'
+          : 'notice-cat-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition';
+      });
+      renderNotices();
+    }
+
+    function resetNoticeForm() {
+      document.getElementById('editNoticeId').value = '';
+      document.getElementById('noticeTitle').value = '';
+      document.getElementById('noticeCategory').value = 'آموزشی';
+      if (state.departments[0]) document.getElementById('noticeDepartment').value = state.departments[0].name;
+      document.getElementById('noticeAudience').value = '';
+      document.getElementById('noticeContent').value = '';
+      document.getElementById('noticePinned').checked = false;
+      document.getElementById('noticeSubmitLabel').textContent = 'انتشار اطلاعیه';
+      document.getElementById('btnCancelEditNotice').classList.add('hidden');
+    }
+
+    function handleSaveNotice(event) {
+      event.preventDefault();
+      if (state.role !== 'admin') return showToast('ابتدا وارد حالت مدیر شوید.', 'error');
+
+      const editId = document.getElementById('editNoticeId').value.trim();
+      const title = document.getElementById('noticeTitle').value.trim();
+      const category = document.getElementById('noticeCategory').value;
+      const department = document.getElementById('noticeDepartment').value || 'معاونت آموزش';
+      const audience = document.getElementById('noticeAudience').value.trim() || 'عموم طلاب';
+      const content = document.getElementById('noticeContent').value.trim();
+      const pinned = document.getElementById('noticePinned').checked;
+
+      if (!title || !content) return;
+
+      if (editId) {
+        const idx = state.notices.findIndex(n => n.id === editId);
+        if (idx !== -1) {
+          state.notices[idx] = { ...state.notices[idx], title, category, department, audience, content, pinned, updatedAt: getPersianDateTime() };
+          showToast('اطلاعیه ویرایش شد.', 'success');
+        }
+      } else {
+        state.notices.unshift({
+          id: `n-${Date.now()}`,
+          title,
+          category,
+          department,
+          audience,
+          content,
+          pinned,
+          createdAt: getPersianDateTime()
+        });
+        showToast('اطلاعیه منتشر شد.', 'success');
+      }
+
+      saveToStorage();
+      updateCounters();
+      resetNoticeForm();
+      renderNotices();
+      renderDepartmentsPanel();
+      renderAdminPanel();
+    }
+
+    function startEditNotice(id) {
+      if (state.role !== 'admin') return;
+      const n = state.notices.find(item => item.id === id);
+      if (!n) return;
+      document.getElementById('editNoticeId').value = n.id;
+      document.getElementById('noticeTitle').value = n.title;
+      document.getElementById('noticeCategory').value = n.category;
+      if (n.department) document.getElementById('noticeDepartment').value = n.department;
+      document.getElementById('noticeAudience').value = n.audience || '';
+      document.getElementById('noticeContent').value = n.content;
+      document.getElementById('noticePinned').checked = Boolean(n.pinned);
+      document.getElementById('noticeSubmitLabel').textContent = 'ذخیره تغییرات';
+      document.getElementById('btnCancelEditNotice').classList.remove('hidden');
+      if (window.innerWidth < 1024) {
+        document.getElementById('noticeFormColumn').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function togglePinNotice(id) {
+      if (state.role !== 'admin') return;
+      const n = state.notices.find(item => item.id === id);
+      if (!n) return;
+      n.pinned = !n.pinned;
+      saveToStorage();
+      renderNotices();
+    }
+
+    function deleteNotice(id) {
+      if (state.role !== 'admin') return;
+      const n = state.notices.find(item => item.id === id);
+      if (!n) return;
+      openConfirmModal('حذف اطلاعیه', `آیا از حذف «${n.title}» مطمئن هستید؟`, () => {
+        state.notices = state.notices.filter(item => item.id !== id);
+        saveToStorage();
+        updateCounters();
+        renderNotices();
+        renderDepartmentsPanel();
+        renderAdminPanel();
+        showToast('اطلاعیه حذف شد.', 'success');
+      });
+    }
+
+    function renderNotices() {
+      const container = document.getElementById('noticesContainer');
+      if (!container) return;
+      const q = (document.getElementById('noticeSearchInput')?.value || '').trim().toLowerCase();
+      const deptFilter = document.getElementById('noticeDeptFilter')?.value || 'همه معاونت‌ها';
+      const pinnedOnly = Boolean(document.getElementById('noticePinnedOnly')?.checked);
+
+      const list = state.notices
+        .filter(n => {
+          const okCat = state.noticeCategory === 'همه' || n.category === state.noticeCategory;
+          const okDept = deptFilter === 'همه معاونت‌ها' || (n.department || 'معاونت آموزش') === deptFilter;
+          const okPin = !pinnedOnly || Boolean(n.pinned);
+          const okQ = !q || n.title.toLowerCase().includes(q) || n.content.toLowerCase().includes(q) || (n.department || '').toLowerCase().includes(q) || (n.audience || '').toLowerCase().includes(q);
+          return okCat && okDept && okPin && okQ;
+        })
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-cream-200 p-8 text-center text-xs sm:text-sm text-slate-500 shadow-card">اطلاعیه‌ای یافت نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(n => `
+        <article class="bg-white rounded-2xl border ${n.pinned ? 'border-amber-300/80 ring-1 ring-amber-200/50' : 'border-cream-200'} shadow-card p-4 sm:p-5 transition hover:shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-tealbrand-100 text-tealbrand-800">${escapeHTML(n.category)}</span>
+              ${n.department ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-plum-50 text-plum-800 border border-plum-100">${escapeHTML(n.department)}</span>` : ''}
+              ${n.pinned ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900">پین‌شده</span>` : ''}
+            </div>
+            <span class="text-xs text-slate-500">${escapeHTML(n.createdAt || '')}</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-2">${escapeHTML(n.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHTML(n.content)}</p>
+          <div class="mt-3 text-xs text-slate-500">مخاطب: <strong class="text-slate-700">${escapeHTML(n.audience || 'عموم طلاب')}</strong></div>
+          ${state.role === 'admin' ? `
+            <div class="flex items-center gap-1.5 pt-3 mt-3 border-t border-cream-100">
+              <button type="button" onclick="togglePinNotice('${n.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition">${n.pinned ? 'برداشتن پین' : 'پین کردن'}</button>
+              <button type="button" onclick="startEditNotice('${n.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 transition">ویرایش</button>
+              <button type="button" onclick="deleteNotice('${n.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 transition mr-auto">حذف</button>
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    /* ===================================================================== */
+    /* مدیریت فایل‌ها، تقریر دروس و بارگذاری صوت                          */
+    /* ===================================================================== */
+
+    function presetUploadKind(kind) {
+      const sel = document.getElementById('fileTypeSelect');
+      if (sel) sel.value = kind;
+      showToast(`نوع منبع روی «${kind}» تنظیم شد.`, 'info');
+    }
+
+    function triggerAudioQuickUpload() {
+      const sel = document.getElementById('fileTypeSelect');
+      if (sel) sel.value = 'صوت درس';
+      const input = document.getElementById('fileInputDevice');
+      if (input) {
+        input.accept = 'audio/*,.mp3,.wav,.ogg,.m4a,.aac';
+        input.click();
+      }
+    }
+
+    function selectFileType(type) {
+      state.fileType = type;
+      document.querySelectorAll('.file-type-btn').forEach(btn => {
+        const isAct = btn.dataset.ftype === type;
+        btn.className = isAct
+          ? 'file-type-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sage-700 text-white transition inline-flex items-center gap-1'
+          : 'file-type-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cream-100 hover:bg-cream-200 text-slate-700 transition inline-flex items-center gap-1';
+      });
+      renderFiles();
+    }
+
+    function populateLessonFilterDropdown() {
+      const select = document.getElementById('fileLessonFilter');
+      if (!select) return;
+      const cur = select.value;
+      const lessons = [...new Set(state.files.map(f => (f.lesson || '').trim()).filter(Boolean))];
+      select.innerHTML = `<option value="همه دروس">همه دروس</option>` + lessons.map(l => `<option value="${escapeHTML(l)}">${escapeHTML(l)}</option>`).join('');
+      if (lessons.includes(cur)) select.value = cur;
+    }
+
+    function handleDeviceFilePicked(event) {
+      const file = event.target.files?.[0];
+      const infoEl = document.getElementById('pickedFileInfo');
+      if (!file) {
+        state.pickedDeviceFile = null;
+        return;
+      }
+      if (file.size > 750 * 1024) {
+        showToast('حجم فایل بیش از ۷۵۰ کیلوبایت است؛ برای صوت طولانی از لینک مستقیم نیز می‌توانید استفاده کنید.', 'info');
+      }
+      const reader = new FileReader();
+      reader.onload = function () {
+        const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+        const isText = file.type.startsWith('text/') || /\.(txt|md|csv)$/i.test(file.name);
+        state.pickedDeviceFile = {
+          fileName: file.name,
+          fileSizeLabel: formatFileSize(file.size),
+          mimeType: file.type || 'application/octet-stream',
+          dataUrl,
+          textContent: isText ? dataUrlToText(dataUrl) : ''
+        };
+        infoEl.innerHTML = `<strong class="text-sage-700">${escapeHTML(file.name)}</strong> (${escapeHTML(formatFileSize(file.size))})`;
+        const titleInput = document.getElementById('fileTitle');
+        if (!titleInput.value.trim()) titleInput.value = file.name.replace(/\.[^/.]+$/, '');
+        const typeSel = document.getElementById('fileTypeSelect');
+        if (file.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac)$/i.test(file.name)) typeSel.value = 'صوت درس';
+        else if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) typeSel.value = 'PDF';
+        else if (file.type.startsWith('image/')) typeSel.value = 'تصویر';
+        else if (isText) typeSel.value = 'تقریر';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function dataUrlToText(dataUrl) {
+      try {
+        const b64 = dataUrl.split(',')[1];
+        if (!b64) return '';
+        return new TextDecoder('utf-8').decode(base64ToBytes(b64));
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function handleSaveFile(event) {
+      event.preventDefault();
+      if (state.role !== 'admin') return showToast('ابتدا وارد حالت مدیر شوید.', 'error');
+
+      const title = document.getElementById('fileTitle').value.trim();
+      const lesson = document.getElementById('fileLesson').value.trim();
+      const fileType = document.getElementById('fileTypeSelect').value;
+      const externalUrl = document.getElementById('fileExternalUrl').value.trim();
+      const notes = document.getElementById('fileNotes').value.trim();
+
+      if (!title || !lesson) return;
+      if (!state.pickedDeviceFile && !externalUrl && !notes) {
+        return showToast('فایل انتخاب کنید، متن تقریر بنویسید یا لینک صوت/جزوه وارد کنید.', 'error');
+      }
+
+      const picked = state.pickedDeviceFile;
+      state.files.unshift({
+        id: `f-${Date.now()}`,
+        title,
+        lesson,
+        fileType,
+        fileName: picked ? picked.fileName : `${title}.${fileType === 'صوت درس' ? 'mp3' : 'txt'}`,
+        fileSizeLabel: picked ? picked.fileSizeLabel : (externalUrl ? 'لینک خارجی' : 'متن تقریر'),
+        mimeType: picked ? picked.mimeType : (fileType === 'صوت درس' ? 'audio/mpeg' : 'text/plain'),
+        dataUrl: picked ? picked.dataUrl : '',
+        textContent: picked && picked.textContent ? picked.textContent : notes,
+        externalUrl,
+        notes,
+        uploadedAt: getPersianDateOnly()
+      });
+
+      document.getElementById('fileUploadForm').reset();
+      document.getElementById('fileInputDevice').accept = '.pdf,.mp3,.wav,.ogg,.m4a,.aac,.jpg,.jpeg,.png,.webp,.txt,.md,.doc,.docx';
+      state.pickedDeviceFile = null;
+      document.getElementById('pickedFileInfo').textContent = 'فایلی انتخاب نشده است (می‌توانید متن تقریر یا لینک صوت نیز ثبت کنید)';
+
+      saveToStorage();
+      updateCounters();
+      populateLessonFilterDropdown();
+      renderFiles();
+      showToast('منبع در مخزن ثبت شد.', 'success');
+    }
+
+    function renderFileKindIcon(fileType) {
+      if (fileType === 'تقریر') {
+        return `<span class="w-8 h-8 rounded-xl bg-plum-50 text-plum-800 border border-plum-100 flex items-center justify-center shrink-0" title="تقریر درس">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+        </span>`;
+      }
+      if (fileType === 'صوت درس') {
+        return `<span class="w-8 h-8 rounded-xl bg-sage-50 text-sage-700 border border-sage-600/20 flex items-center justify-center shrink-0" title="صوت درس">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" /></svg>
+        </span>`;
+      }
+      return `<span class="w-8 h-8 rounded-xl bg-tealbrand-50 text-tealbrand-800 border border-tealbrand-100 flex items-center justify-center shrink-0" title="${escapeHTML(fileType)}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+      </span>`;
+    }
+
+    function renderFiles() {
+      const container = document.getElementById('filesContainer');
+      if (!container) return;
+      const q = (document.getElementById('fileSearchInput')?.value || '').trim().toLowerCase();
+      const lessonFilter = document.getElementById('fileLessonFilter')?.value || 'همه دروس';
+
+      const list = state.files.filter(f => {
+        const okType = state.fileType === 'همه' || f.fileType === state.fileType;
+        const okLes = lessonFilter === 'همه دروس' || f.lesson === lessonFilter;
+        const okQ = !q || f.title.toLowerCase().includes(q) || (f.lesson || '').toLowerCase().includes(q) || (f.notes || '').toLowerCase().includes(q) || (f.textContent || '').toLowerCase().includes(q);
+        return okType && okLes && okQ;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-cream-200 p-8 text-center text-xs sm:text-sm text-slate-500 shadow-card">منبعی یافت نشد.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(f => {
+        const audioSrc = f.dataUrl || (/^https?:\/\//i.test(f.externalUrl || '') ? f.externalUrl : '');
+        const isAudio = f.fileType === 'صوت درس' || (f.mimeType || '').startsWith('audio/');
+        return `
+          <div class="bg-white rounded-2xl border border-cream-200 shadow-card hover:shadow-soft p-4 sm:p-5 flex flex-col justify-between gap-3 transition">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  ${renderFileKindIcon(f.fileType)}
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700">${escapeHTML(f.fileType)}</span>
+                </div>
+                <span class="text-xs text-slate-500">${escapeHTML(f.uploadedAt || '')}</span>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-bold text-slate-800 leading-snug">${escapeHTML(f.title)}</h3>
+
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                <span class="px-2 py-0.5 rounded-lg bg-cream-100 text-slate-700 font-medium">درس: ${escapeHTML(f.lesson)}</span>
+                <span>•</span>
+                <span>${escapeHTML(f.fileSizeLabel || '')}</span>
+              </div>
+
+              ${f.notes ? `<p class="text-xs text-slate-600 line-clamp-2">${escapeHTML(f.notes)}</p>` : ''}
+
+              ${isAudio && audioSrc ? `
+                <audio controls class="w-full h-9 mt-1" src="${audioSrc}">مرورگر از پخش صوت پشتیبانی نمی‌کند.</audio>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-cream-100">
+              <button type="button" onclick="openPreviewModal('${f.id}')" class="flex-1 py-2 px-3 rounded-xl bg-tealbrand-50 hover:bg-tealbrand-100 text-tealbrand-800 text-xs font-semibold transition">پیش‌نمایش</button>
+              <button type="button" onclick="downloadFileItem('${f.id}')" class="flex-1 py-2 px-3 rounded-xl bg-sage-700 hover:bg-sage-600 text-white text-xs font-semibold transition">دانلود</button>
+              ${state.role === 'admin' ? `<button type="button" onclick="deleteFileItem('${f.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium transition">حذف</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPreviewModal(id) {
+      const item = state.files.find(f => f.id === id);
+      if (!item) return;
+      const modal = document.getElementById('previewModal');
+      document.getElementById('previewModalTitle').textContent = item.title;
+      document.getElementById('previewModalMeta').textContent = `درس: ${item.lesson} • نوع: ${item.fileType}`;
+      document.getElementById('previewModalHint').textContent = item.externalUrl || item.notes || '';
+      document.getElementById('previewDownloadBtn').onclick = () => downloadFileItem(item.id);
+
+      const bodyEl = document.getElementById('previewModalBody');
+      if (item.dataUrl && (item.mimeType || '').startsWith('image/')) {
+        bodyEl.innerHTML = `<img src="${item.dataUrl}" alt="${escapeHTML(item.title)}" class="max-h-[55vh] mx-auto rounded-xl border border-cream-200 object-contain bg-white" />`;
+      } else if ((item.dataUrl || /^https?:\/\//i.test(item.externalUrl || '')) && (item.fileType === 'صوت درس' || (item.mimeType || '').startsWith('audio/'))) {
+        const src = item.dataUrl || item.externalUrl;
+        bodyEl.innerHTML = `<div class="bg-white rounded-2xl border border-cream-200 p-5 space-y-3"><p class="text-xs font-bold text-sage-700">پخش صوت درس</p><audio controls class="w-full" src="${src}"></audio></div>`;
+      } else if (item.dataUrl && item.mimeType === 'application/pdf') {
+        bodyEl.innerHTML = `<iframe src="${item.dataUrl}" class="w-full h-[55vh] rounded-xl border border-cream-200 bg-white"></iframe>`;
+      } else if (item.textContent) {
+        bodyEl.innerHTML = `<div class="bg-white rounded-2xl border border-cream-200 p-5"><pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-800 leading-loose">${escapeHTML(item.textContent)}</pre></div>`;
+      } else {
+        bodyEl.innerHTML = `<div class="bg-white rounded-2xl border border-cream-200 p-5 space-y-2 text-xs sm:text-sm"><p><strong>عنوان:</strong> ${escapeHTML(item.title)}</p><p><strong>توضیحات:</strong> ${escapeHTML(item.notes || '—')}</p>${item.externalUrl ? `<p class="break-all text-tealbrand-700">${escapeHTML(item.externalUrl)}</p>` : ''}</div>`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePreviewModal() {
+      const modal = document.getElementById('previewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('previewModalBody').innerHTML = '';
+    }
+
+    function downloadFileItem(id) {
+      const item = state.files.find(f => f.id === id);
+      if (!item) return;
+      if (item.dataUrl) {
+        const a = document.createElement('a');
+        a.href = item.dataUrl;
+        a.download = item.fileName || `${item.title}.bin`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('دانلود آغاز شد.', 'success');
+      } else if (item.textContent) {
+        const blob = new Blob([item.textContent], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${item.title}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('فایل متنی دانلود شد.', 'success');
+      } else if (item.externalUrl && /^https?:\/\//i.test(item.externalUrl)) {
+        window.open(item.externalUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('محتوای قابل دانلود مستقیمی برای این مورد ثبت نشده است.', 'info');
+      }
+    }
+
+    function deleteFileItem(id) {
+      if (state.role !== 'admin') return;
+      const f = state.files.find(item => item.id === id);
+      if (!f) return;
+      openConfirmModal('حذف منبع', `آیا از حذف «${f.title}» مطمئن هستید؟`, () => {
+        state.files = state.files.filter(item => item.id !== id);
+        saveToStorage();
+        updateCounters();
+        populateLessonFilterDropdown();
+        renderFiles();
+        showToast('منبع حذف شد.', 'success');
+      });
+    }
+
+    /* ===================================================================== */
+    /* همزمانی ابری، مودال تایید، JSON و راه‌اندازی                           */
+    /* ===================================================================== */
+
+    function updateSyncStatusUI() {
+      const badge = document.getElementById('syncStatusBadge');
+      const dot = document.getElementById('syncStatusDot');
+      const text = document.getElementById('syncStatusText');
+      if (!badge || !dot || !text) return;
+
+      if (!state.isOnline) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-rose-50 text-rose-700 border-rose-200 transition';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-600';
+        text.textContent = 'آفلاین (ذخیره محلی)';
+        return;
+      }
+      if (state.syncConfig.mode === 'local') {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-cream-100 text-slate-700 border-cream-200 transition';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        text.textContent = 'حالت محلی';
+        return;
+      }
+      if (state.isSyncing) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-tealbrand-50 text-tealbrand-800 border-tealbrand-200 transition';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-tealbrand-600 animate-pulse';
+        text.textContent = 'در حال همگام‌سازی...';
+        return;
+      }
+      badge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-sage-50 text-sage-700 border-sage-600/30 transition';
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-600';
+      text.textContent = state.lastSyncedAt ? `Firebase • ${state.lastSyncedAt}` : 'Firebase متصل';
+    }
+
+    function openSyncConfigModal() {
+      document.getElementById('syncModeSelect').value = state.syncConfig.mode || 'local';
+      document.getElementById('syncRoomCode').value = state.syncConfig.roomCode || 'howzeh-main';
+      document.getElementById('firebaseDbType').value = state.syncConfig.dbType || 'rtdb';
+      document.getElementById('firebaseConfigJson').value = state.syncConfig.firebaseConfig
+        ? JSON.stringify(state.syncConfig.firebaseConfig, null, 2)
+        : '';
+      toggleFirebaseConfigFields();
+      const modal = document.getElementById('syncConfigModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSyncConfigModal() {
+      const modal = document.getElementById('syncConfigModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleFirebaseConfigFields() {
+      const mode = document.getElementById('syncModeSelect').value;
+      document.getElementById('firebaseFieldsBox').classList.toggle('hidden', mode !== 'firebase');
+    }
+
+    async function handleSaveSyncConfig(event) {
+      event.preventDefault();
+      const mode = document.getElementById('syncModeSelect').value;
+      const roomCode = (document.getElementById('syncRoomCode').value || 'howzeh-main').trim();
+      const dbType = document.getElementById('firebaseDbType').value;
+      const rawJson = document.getElementById('firebaseConfigJson').value.trim();
+
+      let parsedFb = null;
+      if (mode === 'firebase') {
+        if (!state.adminUnlocked || !state.unlockedAdminPassword) {
+          return showToast('برای ذخیره تنظیمات حساس Firebase، ابتدا حالت مدیریت را باز کنید.', 'error');
+        }
+        try {
+          parsedFb = JSON.parse(rawJson);
+          if (!parsedFb.databaseURL && !parsedFb.projectId) {
+            return showToast('در تنظیمات Firebase باید databaseURL یا projectId وجود داشته باشد.', 'error');
+          }
+          await saveEncryptedSecrets(parsedFb, state.unlockedAdminPassword);
+        } catch (e) {
+          return showToast('JSON واردشده معتبر نیست.', 'error');
+        }
+      } else {
+        try { localStorage.removeItem(STORAGE_KEYS.ENCRYPTED_SECRETS); } catch (e) {}
+      }
+
+      state.syncConfig = { mode, roomCode, dbType, firebaseConfig: parsedFb };
+      try {
+        localStorage.setItem(STORAGE_KEYS.SYNC_CONFIG, JSON.stringify({
+          mode, roomCode, dbType, firebaseConfig: null
+        }));
+      } catch (e) {}
+
+      closeSyncConfigModal();
+      restartSyncLoop();
+      updateSyncStatusUI();
+      showToast('تنظیمات همزمانی ذخیره شد.', 'success');
+      if (mode === 'firebase') await syncWithRemote(state.role === 'admin');
+    }
+
+    function buildFirebaseEndpoint() {
+      const cfg = state.syncConfig.firebaseConfig;
+      const room = encodeURIComponent(state.syncConfig.roomCode || 'howzeh-main');
+      if (!cfg) return null;
+      if (state.syncConfig.dbType === 'firestore' && cfg.projectId) {
+        const kp = cfg.apiKey ? `?key=${encodeURIComponent(cfg.apiKey)}` : '';
+        return {
+          type: 'firestore',
+          url: `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/howzeh_rooms/${room}${kp}`
+        };
+      }
+      if (cfg.databaseURL) {
+        const base = String(cfg.databaseURL).replace(/\/+$/, '');
+        const ap = cfg.apiKey ? `?auth=${encodeURIComponent(cfg.apiKey)}` : '';
+        return { type: 'rtdb', url: `${base}/howzeh_portal/${room}.json${ap}` };
+      }
+      return null;
+    }
+
+    async function syncWithRemote(pushLocal = false) {
+      if (!state.isOnline || state.syncConfig.mode !== 'firebase') {
+        updateSyncStatusUI();
+        return;
+      }
+      const ep = buildFirebaseEndpoint();
+      if (!ep) {
+        updateSyncStatusUI();
+        return;
+      }
+      state.isSyncing = true;
+      updateSyncStatusUI();
+      try {
+        if (ep.type === 'rtdb') {
+          if (pushLocal && state.role === 'admin') {
+            await fetch(ep.url, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                notices: state.notices,
+                files: state.files,
+                departments: state.departments,
+                updatedAt: Date.now()
+              })
+            });
+          } else {
+            const res = await fetch(ep.url);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && Array.isArray(data.notices) && Array.isArray(data.files)) {
+                state.notices = data.notices;
+                state.files = data.files;
+                if (Array.isArray(data.departments) && data.departments.length) state.departments = data.departments;
+                saveToStorage(false);
+                updateCounters();
+                populateDepartmentSelects();
+                populateLessonFilterDropdown();
+                renderNotices();
+                renderFiles();
+                renderDepartmentsPanel();
+              }
+            }
+          }
+        }
+        state.lastSyncedAt = getPersianDateTime().split(' - ')[1] || 'همگام';
+      } catch (e) {
+        console.debug('Remote sync skipped:', e);
+      } finally {
+        state.isSyncing = false;
+        updateSyncStatusUI();
+      }
+    }
+
+    async function triggerManualSyncNow() {
+      await syncWithRemote(state.role === 'admin');
+      showToast('همگام‌سازی بررسی شد.', 'info');
+    }
+
+    function restartSyncLoop() {
+      if (state.syncPollTimer) {
+        clearInterval(state.syncPollTimer);
+        state.syncPollTimer = null;
+      }
+      if (state.syncConfig.mode === 'firebase') {
+        state.syncPollTimer = setInterval(() => {
+          if (state.isOnline) syncWithRemote(false);
+        }, 12000);
+      }
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      state.pendingConfirmCallback = onConfirm;
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      document.getElementById('confirmModalActionBtn').onclick = () => {
+        const cb = state.pendingConfirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      };
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      state.pendingConfirmCallback = null;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportBackupJSON() {
+      try {
+        const payload = {
+          appName: 'howzeh-portal',
+          exportedAt: new Date().toISOString(),
+          departments: state.departments,
+          notices: state.notices,
+          files: state.files,
+          users: state.users.map(({ authRecord, ...safeUser }) => safeUser)
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `howzeh-backup-${Date.now()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('فایل پشتیبان JSON دانلود شد.', 'success');
+      } catch (e) {
+        showToast('خطا در ایجاد فایل پشتیبان.', 'error');
+      }
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          if (!Array.isArray(parsed.notices) || !Array.isArray(parsed.files)) {
+            return showToast('ساختار فایل JSON معتبر نیست.', 'error');
+          }
+          openConfirmModal(
+            'درون‌ریزی فایل پشتیبان JSON',
+            `با بازیابی این فایل، ${parsed.notices.length} اطلاعیه و ${parsed.files.length} منبع جایگزین می‌شوند. ادامه می‌دهید؟`,
+            () => {
+              state.notices = parsed.notices;
+              state.files = parsed.files;
+              if (Array.isArray(parsed.departments) && parsed.departments.length) {
+                state.departments = parsed.departments;
+              }
+              saveToStorage();
+              updateCounters();
+              populateDepartmentSelects();
+              populateLessonFilterDropdown();
+              renderNotices();
+              renderFiles();
+              renderDepartmentsPanel();
+              renderAdminPanel();
+              showToast('اطلاعات پشتیبان بازیابی شد.', 'success');
+            }
+          );
+        } catch (e) {
+          showToast('فایل JSON معتبر نیست.', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function saveToStorage(triggerRemotePush = true) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.NOTICES, JSON.stringify(state.notices));
+        localStorage.setItem(STORAGE_KEYS.FILES, JSON.stringify(state.files));
+        localStorage.setItem(STORAGE_KEYS.DEPARTMENTS, JSON.stringify(state.departments));
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(state.users));
+        if (state.currentUser) {
+          localStorage.setItem(STORAGE_KEYS.ACTIVE_USER, state.currentUser.id);
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.ACTIVE_USER);
+        }
+        if (triggerRemotePush && state.syncConfig.mode === 'firebase' && state.role === 'admin') {
+          syncWithRemote(true);
+        } else {
+          updateSyncStatusUI();
+        }
+      } catch (e) {
+        showToast('فضای ذخیره‌سازی مرورگر پر شده است؛ از برون‌ریزی JSON استفاده کنید.', 'error');
+      }
+    }
+
+    function loadFromStorage() {
+      try {
+        const authRaw = localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH);
+        if (authRaw) state.adminAuthRecord = JSON.parse(authRaw);
+
+        const syncRaw = localStorage.getItem(STORAGE_KEYS.SYNC_CONFIG);
+        if (syncRaw) state.syncConfig = { ...DEFAULT_SYNC_CONFIG, ...JSON.parse(syncRaw), firebaseConfig: null };
+
+        const deptRaw = localStorage.getItem(STORAGE_KEYS.DEPARTMENTS);
+        state.departments = deptRaw && Array.isArray(JSON.parse(deptRaw)) && JSON.parse(deptRaw).length
+          ? JSON.parse(deptRaw)
+          : [...DEFAULT_DEPARTMENTS];
+
+        const nRaw = localStorage.getItem(STORAGE_KEYS.NOTICES);
+        state.notices = nRaw && Array.isArray(JSON.parse(nRaw)) ? JSON.parse(nRaw) : [...DEFAULT_NOTICES];
+
+        const fRaw = localStorage.getItem(STORAGE_KEYS.FILES);
+        state.files = fRaw && Array.isArray(JSON.parse(fRaw)) ? JSON.parse(fRaw) : [...DEFAULT_FILES];
+
+        const uRaw = localStorage.getItem(STORAGE_KEYS.USERS);
+        state.users = uRaw && Array.isArray(JSON.parse(uRaw)) ? JSON.parse(uRaw) : [];
+
+        const activeUserId = localStorage.getItem(STORAGE_KEYS.ACTIVE_USER);
+        if (activeUserId) {
+          state.currentUser = state.users.find(u => u.id === activeUserId) || null;
+        }
+      } catch (e) {
+        state.departments = [...DEFAULT_DEPARTMENTS];
+        state.notices = [...DEFAULT_NOTICES];
+        state.files = [...DEFAULT_FILES];
+        state.users = [];
+      }
+    }
+
+    function updateCounters() {
+      document.getElementById('badgeNoticesCount').textContent = state.notices.length;
+      document.getElementById('badgeFilesCount').textContent = state.files.length;
+      document.getElementById('statTotalNotices').textContent = state.notices.length;
+      document.getElementById('statTotalFiles').textContent = state.files.length;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupDynamicManifest();
+      loadBruteForceState();
+      loadFromStorage();
+      updateUserHeaderChip();
+      populateDepartmentSelects();
+      populateLessonFilterDropdown();
+      updateCounters();
+      setUserRole('student', false);
+      renderNotices();
+      renderFiles();
+      renderDepartmentsPanel();
+      renderAdminPanel();
+      updateSyncStatusUI();
+      recordSessionHeartbeat();
+      restartSyncLoop();
+
+      state.heartbeatTimer = setInterval(() => {
+        recordSessionHeartbeat();
+        if (state.activeTab === 'adminPanel') renderAdminPanel();
+      }, 15000);
+
+      if (state.isOnline && state.syncConfig.mode === 'firebase') {
+        syncWithRemote(false);
+      }
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.LIVE_SESSIONS) {
+        try {
+          state.liveSessions = e.newValue ? JSON.parse(e.newValue) : [];
+          updateLiveUsersBadges();
+          if (state.activeTab === 'adminPanel') renderAdminPanel();
+        } catch (err) {}
+      }
+    });
+
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(evtName => {
+      window.addEventListener(evtName, () => {
+        if (state.adminUnlocked && state.role === 'admin') {
+          resetAdminIdleTimer();
+        }
+      }, { passive: true });
+    });
+
+    window.addEventListener('online', () => {
+      state.isOnline = true;
+      updateSyncStatusUI();
+      showToast('اتصال اینترنت برقرار شد.', 'success');
+      if (state.syncConfig.mode === 'firebase') syncWithRemote(false);
+    });
+
+    window.addEventListener('offline', () => {
+      state.isOnline = false;
+      updateSyncStatusUI();
+      showToast('ارتباط اینترنت قطع شد؛ حالت محلی فعال است.', 'info');
+    });
+  </script>
+</body>
+</html>
